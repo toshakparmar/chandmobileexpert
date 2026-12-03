@@ -3,6 +3,10 @@ import "flatpickr/dist/flatpickr.css";
 import { SidebarProvider } from '@/context/SidebarContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 
+export const viewport = {
+  themeColor: '#FCC50C',
+};
+
 export const metadata = {
   title: 'Chand Mobile Expert | Admin Panel',
   description: 'Administration portal for Chand Mobile Expert',

@@ -16,7 +16,7 @@ interface StarBorderProps extends React.HTMLAttributes<HTMLElement> {
 export function StarBorder({
   as = "div",
   className = "",
-  color = "#a8d946",
+  color = "#FCC50C",
   speed = "5s",
   children,
   ...rest

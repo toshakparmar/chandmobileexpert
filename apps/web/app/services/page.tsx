@@ -104,10 +104,10 @@ export default function ServicesPage() {
       <section className="flex flex-col relative isolate mb-20 sm:mb-24 pb-16 overflow-hidden">
         {/* Background */}
         <div className="absolute inset-0 lg:inset-2.5 -z-10 rounded-bl-[2rem] rounded-br-[2rem] lg:rounded-bl-[2.5rem] lg:rounded-br-[2.5rem] overflow-hidden">
-          <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url(/BG.jpg)" }} />
+          <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url(/images/bg-yellow.jpg)" }} />
           <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70" />
           {/* Accent glow */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-40 bg-accent/20 blur-[80px] rounded-full" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-40 bg-brand-500/20 blur-[80px] rounded-full" />
         </div>
 
         <div className="flex items-start justify-center px-4 sm:px-6 pt-36 sm:pt-44 md:pt-48">
@@ -129,7 +129,7 @@ export default function ServicesPage() {
                 direction="top"
               />
               <span className="block mt-1">
-                <GradientText colors={["#a8d946", "#5eead4", "#facc15", "#a8d946"]} animationSpeed={7}>
+                <GradientText colors={["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"]} animationSpeed={7}>
                   Repair Services
                 </GradientText>
               </span>
@@ -156,7 +156,7 @@ export default function ServicesPage() {
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
             What We{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
               Repair
             </GradientText>
           </h2>
@@ -178,7 +178,7 @@ export default function ServicesPage() {
               return (
                 <SpotlightCard
                   key={service.slug}
-                  spotlightColor="#a8d946"
+                  spotlightColor="#FCC50C"
                   intensity={0.1}
                   spotlightSize={260}
                   borderGlow={0.45}
@@ -241,7 +241,7 @@ export default function ServicesPage() {
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
-            How We <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>Work</GradientText>
+            How We <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>Work</GradientText>
           </h2>
           <p className="text-foreground/60 text-lg">
             A transparent, rigorous 6-step repair process designed for speed without compromising quality.
@@ -252,7 +252,7 @@ export default function ServicesPage() {
           {processSteps.map((step, idx) => (
             <SpotlightCard
               key={idx}
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.08}
               spotlightSize={240}
               borderGlow={0.35}
@@ -296,12 +296,12 @@ export default function ServicesPage() {
       <section className="relative w-full max-w-5xl mx-auto px-4 sm:px-0">
         <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-white/[0.07] bg-black">
           <div
-            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-40 blur-sm scale-110"
-            style={{ backgroundImage: "url(/BG.jpg)", backgroundSize: "cover" }}
+            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-45 blur-sm scale-110"
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)", backgroundSize: "cover" }}
             aria-hidden="true"
           />
           {/* Accent glow */}
-          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-accent/25 blur-[60px] rounded-full" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-96 h-32 bg-brand-500/25 blur-[60px] rounded-full" />
 
           <div className="relative z-10 flex flex-col items-center text-center px-6 py-12 sm:px-12 sm:py-20">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-6">

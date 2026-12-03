@@ -28,6 +28,11 @@ model User {
   isEmailVerified Boolean @default(false)
   isPhoneVerified Boolean @default(false)
 
+  verificationToken   String?
+  verificationExpires DateTime?
+  resetToken          String?
+  resetExpires        DateTime?
+
   // Profile Details
   firstName      String?
   lastName       String?

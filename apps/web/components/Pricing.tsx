@@ -584,7 +584,7 @@ export function Pricing() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
             Instant Device{" "}
             <GradientText
-              colors={["#a8d946", "#5eead4", "#facc15", "#a8d946"]}
+              colors={["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"]}
               animationSpeed={6}
               className="font-bold"
             >
@@ -600,7 +600,7 @@ export function Pricing() {
         {/* Calculator Main Card */}
         <SpotlightCard
           className="relative bg-[#07080b] border border-white/[0.09] rounded-3xl lg:rounded-[2.5rem] shadow-[0_32px_90px_rgba(0,0,0,0.7)] overflow-hidden"
-          spotlightColor="#a8d946"
+          spotlightColor="#FCC50C"
           intensity={0.08}
           spotlightSize={450}
           proximity={180}

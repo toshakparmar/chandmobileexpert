@@ -38,7 +38,7 @@ export function OrderSummarySidebar({
         <h3 className="text-sm font-bold text-foreground">Order Summary</h3>
         <Link
           href="/cart"
-          className="text-xs font-semibold text-accent hover:underline cursor-pointer"
+          className="text-xs font-semibold text-foreground hover:underline cursor-pointer"
         >
           Edit Cart
         </Link>
@@ -73,19 +73,19 @@ export function OrderSummarySidebar({
           <span className="font-mono text-foreground">₹{subtotal.toLocaleString("en-IN")}</span>
         </div>
         <div className="flex items-center justify-between text-muted-foreground">
-          <span>Estimated GST (18%)</span>
+          <span>Estimated GST (18% Included)</span>
           <span className="font-mono text-foreground">₹{tax.toLocaleString("en-IN")}</span>
         </div>
         <div className="flex items-center justify-between text-muted-foreground">
           <span>Delivery (Sambhal & UP)</span>
-          <span className="text-emerald-500 font-semibold uppercase tracking-wider text-[11px]">
+          <span className="text-foreground font-semibold uppercase tracking-wider text-[11px]">
             Free
           </span>
         </div>
 
         <div className="pt-3 border-t border-border/70 dark:border-white/[0.08] flex items-center justify-between">
           <span className="text-sm font-bold text-foreground">Total Payable</span>
-          <span className="text-base font-extrabold text-foreground font-mono">
+          <span className="text-base font-extrabold text-foreground dark:text-accent font-mono">
             ₹{total.toLocaleString("en-IN")}
           </span>
         </div>
@@ -97,7 +97,7 @@ export function OrderSummarySidebar({
           type="button"
           onClick={onProceed}
           disabled={disabled || isSubmitting}
-          className="w-full h-12 rounded-xl bg-accent text-slate-950 font-bold text-xs hover:bg-[#bbf055] transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+          className="w-full h-12 rounded-xl bg-slate-950 hover:bg-black text-white dark:bg-accent dark:hover:bg-accent/90 dark:text-black font-extrabold text-xs active:scale-98 transition-all shadow-md dark:shadow-lg dark:shadow-accent/20 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
         >
           {isSubmitting ? (
             <Loader2 className="w-4 h-4 animate-spin" />
@@ -113,15 +113,15 @@ export function OrderSummarySidebar({
       {/* Value Proposition Badges */}
       <div className="pt-4 border-t border-border/70 dark:border-white/[0.08] space-y-2.5">
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <ShieldCheck className="w-3.5 h-3.5 text-accent shrink-0" />
+          <ShieldCheck className="w-3.5 h-3.5 text-foreground dark:text-accent shrink-0" />
           <span>1-Year Store Warranty on genuine repairs & parts</span>
         </div>
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <Truck className="w-3.5 h-3.5 text-accent shrink-0" />
+          <Truck className="w-3.5 h-3.5 text-foreground dark:text-accent shrink-0" />
           <span>Same-day doorstep delivery across Sambhal</span>
         </div>
         <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-          <RotateCcw className="w-3.5 h-3.5 text-accent shrink-0" />
+          <RotateCcw className="w-3.5 h-3.5 text-foreground dark:text-accent shrink-0" />
           <span>7-day easy exchange if defective</span>
         </div>
       </div>

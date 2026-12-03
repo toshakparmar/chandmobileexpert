@@ -91,8 +91,8 @@ export default function ProfilePage() {
       updateProfile({ profilePicture: base64 });
       try {
         api.patch("/users/me", { profilePicture: base64 });
-      } catch (err) {
-        console.error("Failed to sync profile picture:", err);
+      } catch {
+        // Keep local profile picture intact
       }
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 3000);
@@ -132,8 +132,7 @@ export default function ProfilePage() {
 
       setShowSuccess(true);
       setTimeout(() => setShowSuccess(false), 3000);
-    } catch (error) {
-      console.error("Failed to update profile:", error);
+    } catch {
       updateProfile({
         firstName: formData.firstName,
         lastName: formData.lastName,

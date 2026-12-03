@@ -39,7 +39,7 @@ useGLTF.preload(PHONE_CONFIG.path);
 
 export function Hero3DCanvas() {
   return (
-    <div className="relative w-full h-[270px] min-[360px]:h-[320px] sm:h-[460px] md:h-[560px] flex items-center justify-center mx-auto cursor-grab active:cursor-grabbing touch-pan-y">
+    <div className="relative w-full h-[230px] min-[360px]:h-[260px] min-[400px]:h-[290px] sm:h-[340px] md:h-[380px] lg:h-[420px] xl:h-[470px] flex items-center justify-center mx-auto cursor-grab active:cursor-grabbing touch-pan-y">
       <Canvas
         camera={{ position: [0, 0, 5.2], fov: 44 }}
         gl={{

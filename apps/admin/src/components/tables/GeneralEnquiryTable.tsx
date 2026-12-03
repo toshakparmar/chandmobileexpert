@@ -58,7 +58,7 @@ export default function GeneralEnquiryTable() {
         setEnquiries([]);
       }
     } catch (error) {
-      console.error("Failed to fetch enquiries", error);
+      console.warn("Enquiries fetch notice:", error);
       setEnquiries([]);
     } finally {
       setLoading(false);
@@ -170,7 +170,7 @@ export default function GeneralEnquiryTable() {
               }}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                 statusFilter === st
-                  ? "bg-brand-500 text-white shadow-sm font-bold"
+                  ? "bg-brand-500 text-[#0A0A0A] shadow-sm font-bold"
                   : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
               }`}
             >
@@ -305,13 +305,13 @@ export default function GeneralEnquiryTable() {
               <div className="flex flex-wrap gap-4 text-gray-600 dark:text-gray-300">
                 <div>
                   <span className="text-gray-400 block text-[10px] uppercase">Email:</span>
-                  <a href={`mailto:${selectedEnquiry.email}`} className="text-brand-600 dark:text-brand-400 hover:underline">
+                  <a href={`mailto:${selectedEnquiry.email}`} className="text-brand-800 dark:text-brand-400 hover:underline">
                     {selectedEnquiry.email}
                   </a>
                 </div>
                 <div>
                   <span className="text-gray-400 block text-[10px] uppercase">Phone:</span>
-                  <a href={`tel:${selectedEnquiry.phone}`} className="font-mono text-brand-600 dark:text-brand-400 hover:underline">
+                  <a href={`tel:${selectedEnquiry.phone}`} className="font-mono text-brand-800 dark:text-brand-400 hover:underline">
                     {selectedEnquiry.phone}
                   </a>
                 </div>

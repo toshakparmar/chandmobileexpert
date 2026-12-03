@@ -74,7 +74,7 @@ export default function RecentOrders({ orders = [] }: RecentOrdersProps) {
         </div>
         <Link
           href="/orders"
-          className="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 transition"
+          className="text-xs font-semibold text-brand-800 hover:text-[#0A0A0A] dark:text-brand-400 transition"
         >
           View All Orders &rarr;
         </Link>

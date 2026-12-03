@@ -50,7 +50,7 @@ export default function BusinessProfileForm() {
           setProfile(response.data);
         }
       } catch (error) {
-        console.error("Failed to fetch business profile", error);
+        console.warn("Business profile fetch notice:", error);
       } finally {
         setLoading(false);
       }

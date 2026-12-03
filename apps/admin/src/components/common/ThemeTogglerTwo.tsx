@@ -7,7 +7,7 @@ export default function ThemeTogglerTwo() {
   return (
     <button
       onClick={toggleTheme}
-      className="inline-flex size-14 items-center justify-center rounded-full bg-white text-brand-500 shadow-sm transition-colors hover:bg-gray-50 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
+      className="inline-flex size-14 items-center justify-center rounded-full bg-white text-[#0A0A0A] border border-brand-500/40 shadow-sm transition-colors hover:bg-brand-50 dark:bg-gray-800 dark:text-brand-400 dark:hover:bg-gray-700"
     >
       <svg
         className="hidden dark:block"

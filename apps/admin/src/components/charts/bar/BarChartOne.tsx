@@ -11,7 +11,7 @@ const ReactApexChart = dynamic(() => import("react-apexcharts"), {
 
 export default function BarChartOne() {
   const options: ApexOptions = {
-    colors: ["#a8d946"],
+    colors: ["#FCC50C"],
     chart: {
       fontFamily: "Outfit, sans-serif",
       type: "bar",

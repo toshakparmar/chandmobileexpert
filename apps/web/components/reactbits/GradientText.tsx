@@ -16,7 +16,7 @@ interface GradientTextProps {
 
 export function GradientText({
   children,
-  colors = ["#a8d946", "#5eead4", "#a8d946", "#facc15"],
+  colors = ["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"],
   animationSpeed = 8,
   className = "",
   style,

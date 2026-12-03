@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { ShoppingCart } from "lucide-react";
+import { Logo } from "./Logo";
 import { useCartStore } from "@/store/cartStore";
 import { NavLinks } from "./header/NavLinks";
 import { ProfileDropdown } from "./header/ProfileDropdown";
@@ -48,27 +48,14 @@ export function Header() {
   return (
     <>
       <header className="fixed shadow-2xl/20 top-2 sm:top-2.5 left-1/2 -translate-x-1/2 w-[calc(100%-1rem)] sm:w-[calc(100%-2rem)] max-w-5xl rounded-b-3xl sm:rounded-b-4xl bg-frame z-[9999] transition-all duration-300 print:hidden">
-        <div className="h-16 sm:h-20 flex items-center justify-between px-2.5 min-[360px]:px-3 sm:px-5">
+        <div className="h-14 min-[360px]:h-16 sm:h-20 flex items-center justify-between px-3 sm:px-5">
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2 group shrink-0">
-            <div className="relative flex items-center justify-center w-[125px] min-[360px]:w-[145px] sm:w-[190px] xl:w-[240px]">
-              <Image
-                src="/images/logo/logo.png"
-                alt="Chand Mobile Expert Logo"
-                width={240}
-                height={80}
-                className="w-full h-auto object-contain dark:hidden"
-                priority
-              />
-              <Image
-                src="/images/logo/dark-logo.png"
-                alt="Chand Mobile Expert Logo"
-                width={240}
-                height={80}
-                className="w-full h-auto object-contain hidden dark:block"
-                priority
-              />
-            </div>
+            <Logo
+              className="h-10 w-10 min-[360px]:h-11 min-[360px]:w-11 sm:h-14 sm:w-14 dark:ring-2 dark:ring-brand-500/60 dark:shadow-[0_0_14px_rgba(252,197,12,0.28)] transition-all duration-300"
+              size={112}
+              priority
+            />
           </Link>
 
           {/* Desktop Nav */}

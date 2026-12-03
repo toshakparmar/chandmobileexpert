@@ -66,8 +66,8 @@ export default function RepairsPage() {
           }));
           setRepairs(mapped);
         }
-      } catch (error) {
-        console.error("Failed to load user repairs:", error);
+      } catch {
+        // Fall back cleanly without noisy console errors
       } finally {
         setIsLoading(false);
       }

@@ -51,7 +51,7 @@ export default function BrandTable() {
       const response = await api.get("/brands");
       setBrands(Array.isArray(response.data) ? response.data : []);
     } catch (err: any) {
-      console.error("Failed to fetch brands", err);
+      console.warn("Brand fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch brands");
       setBrands([]);
     } finally {

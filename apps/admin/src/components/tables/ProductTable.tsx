@@ -102,7 +102,7 @@ export default function ProductTable() {
         setBrands(brandRes.value.data.map((b: any) => ({ value: b.id.toString(), label: b.name })));
       }
     } catch (err: any) {
-      console.error("Failed to fetch product data", err);
+      console.warn("Product fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch products");
     } finally {
       setLoading(false);

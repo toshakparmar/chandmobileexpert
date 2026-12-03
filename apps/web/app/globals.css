@@ -6,10 +6,30 @@
   --font-geist-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-geist-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   --background: #ffffff;
+  --surface: #f7f7f8;
+  --surface-2: #efeff1;
   --foreground: #171717;
+  --text: #171717;
+  --text-muted: #52525b;
   --card: #ffffff;
   --frame: #ffffff;
-  --accent: #a8d946;
+  --brand-50: #FFF9E0;
+  --brand-100: #FFF0B3;
+  --brand-200: #FFE680;
+  --brand-300: #FFD84D;
+  --brand-400: #FFCE2B;
+  --brand-500: #FCC50C;
+  --brand-600: #E0A800;
+  --brand-700: #B58400;
+  --brand-800: #8A6100;
+  --brand-900: #5C4000;
+  --brand-950: #3A2800;
+  --on-brand: #0A0A0A;
+  --accent: #FCC50C;
+  --accent-foreground: #0A0A0A;
+  --accent-text: #0A0A0A;
+  --success: #12b76a;
+  --warning: #ea580c;
   --card-primary: #f5ede4;
   --card-primary-foreground: #171717;
   --card-primary-muted: #52525b;
@@ -26,10 +46,30 @@
 
 .dark {
   --background: #09090b;
+  --surface: #111113;
+  --surface-2: #18181b;
   --foreground: #ededed;
+  --text: #ededed;
+  --text-muted: #a1a1aa;
   --card: #141416;
   --frame: #121214;
-  --accent: #a8d946;
+  --brand-50: #FFF9E0;
+  --brand-100: #FFF0B3;
+  --brand-200: #FFE680;
+  --brand-300: #FFD84D;
+  --brand-400: #FFCE2B;
+  --brand-500: #FCC50C;
+  --brand-600: #E0A800;
+  --brand-700: #B58400;
+  --brand-800: #8A6100;
+  --brand-900: #5C4000;
+  --brand-950: #3A2800;
+  --on-brand: #0A0A0A;
+  --accent: #FCC50C;
+  --accent-foreground: #0A0A0A;
+  --accent-text: #FCC50C;
+  --success: #12b76a;
+  --warning: #fb6514;
   --card-primary: #1c1c21;
   --card-primary-foreground: #fafafa;
   --card-primary-muted: #a1a1aa;
@@ -46,10 +86,29 @@
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-foreground: var(--foreground);
+  --color-text-muted: var(--text-muted);
   --color-card: var(--card);
   --color-frame: var(--frame);
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
+  --color-on-brand: var(--on-brand);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-card-primary: var(--card-primary);
   --color-card-primary-foreground: var(--card-primary-foreground);
   --color-card-primary-muted: var(--card-primary-muted);
@@ -84,6 +143,13 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
+  accent-color: var(--accent);
+  caret-color: var(--accent-text);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--on-brand);
 }
 
 html {

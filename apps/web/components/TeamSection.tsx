@@ -31,9 +31,9 @@ export const getMemberPosition = (member: TeamMemberItem) => {
   if (r.includes("ceo") || name.includes("ceo") || img.includes("ceo")) {
     return "center 72%";
   }
-  // Operation Director (operations.jpg) head & hair are at the upper portion
-  if (r.includes("operation") || name.includes("operation") || img.includes("operations")) {
-    return "center 22%";
+  // Operation Director (operations.jpg) head & hair are at the very top
+  if (r.includes("operation") || name.includes("operation") || name.includes("fehed") || img.includes("operations")) {
+    return "center 6%";
   }
   // Founder (founder.jpg) white cap & face are upper-center
   if (r.includes("founder") || name.includes("founder") || img.includes("founder")) {
@@ -80,44 +80,25 @@ export function TeamSection({
     const fetchTeam = async () => {
       let rawData: any[] = [];
 
-      // 1. Try Axios api instance
+      // 1. Try Next.js server proxy /api/teams
       try {
-        const response = await api.get("/teams");
-        if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-          rawData = response.data;
+        const res = await fetch("/api/teams");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            rawData = json;
+          }
         }
-      } catch (err) {
-        console.warn("api.get('/teams') failed, trying proxy /api/teams:", err);
-      }
+      } catch {}
 
-      // 2. Try Next.js server proxy /api/teams
+      // 2. Try Axios api instance
       if (!rawData || rawData.length === 0) {
         try {
-          const res = await fetch("/api/teams");
-          if (res.ok) {
-            const json = await res.json();
-            if (Array.isArray(json) && json.length > 0) {
-              rawData = json;
-            }
+          const response = await api.get("/teams");
+          if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+            rawData = response.data;
           }
-        } catch (err) {
-          console.warn("/api/teams proxy failed, trying direct backend port 3000:", err);
-        }
-      }
-
-      // 3. Try direct fetch to port 3000
-      if (!rawData || rawData.length === 0) {
-        try {
-          const res = await fetch("http://localhost:3000/teams");
-          if (res.ok) {
-            const json = await res.json();
-            if (Array.isArray(json) && json.length > 0) {
-              rawData = json;
-            }
-          }
-        } catch (err) {
-          console.warn("direct port 3000 failed:", err);
-        }
+        } catch {}
       }
 
       if (rawData && rawData.length > 0) {
@@ -211,7 +192,7 @@ export function TeamSection({
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
             {title || "Meet the Master"}{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
               {gradientWord || "Engineers"}
             </GradientText>
           </h2>
@@ -227,7 +208,7 @@ export function TeamSection({
               key={member.id || idx}
               maxTilt={6}
               scale={1.02}
-              glareColor="#a8d946"
+              glareColor="#FCC50C"
               glareMaxOpacity={0.12}
               className="h-full"
             >
@@ -254,18 +235,18 @@ export function TeamSection({
                 {/* Information Body */}
                 <div className="p-6 sm:p-7 flex flex-col flex-1">
                   {/* Role */}
-                  <p className="text-accent font-bold text-xs uppercase tracking-wider mb-1.5">
+                  <p className="text-accent-text font-bold text-xs uppercase tracking-wider mb-1.5">
                     {member.role}
                   </p>
 
                   {/* Name */}
-                  <h3 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent transition-colors duration-300">
+                  <h3 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent-text transition-colors duration-300">
                     {member.name}
                   </h3>
 
                   {/* Expertise Tag */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-accent/10 border border-accent/20 text-foreground/90 text-xs font-semibold mb-4 w-fit">
-                    <Wrench className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <Wrench className="w-3.5 h-3.5 text-accent-text shrink-0" />
                     <span>{member.expertise}</span>
                   </div>
 
@@ -322,17 +303,17 @@ export function TeamSection({
       {/* Section Header */}
       <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-accent" />
+          <Sparkles className="w-3.5 h-3.5 text-accent-text" />
           <DecryptedText
             text="Master Craftsmen & Engineering Crew"
             speed={28}
-            className="text-xs font-bold text-accent uppercase tracking-wider"
-            encryptedClassName="text-accent/60 font-mono"
+            className="text-xs font-bold text-accent-text uppercase tracking-wider"
+            encryptedClassName="text-accent-text/60 font-mono"
           />
         </div>
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-4">
           {title || "Meet Our Master"}{" "}
-          <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+          <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
             {gradientWord || "Team"}
           </GradientText>
         </h2>
@@ -372,7 +353,7 @@ export function TeamSection({
 
               {/* Founder Bio & Details Area */}
               <div className="lg:col-span-7 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-bold uppercase tracking-wider mb-3 w-fit">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/15 border border-accent/30 text-accent-text text-xs font-bold uppercase tracking-wider mb-3 w-fit">
                   <Cpu className="w-3.5 h-3.5" />
                   Founding Leadership & Master Architect
                 </div>
@@ -381,7 +362,7 @@ export function TeamSection({
                   {founder.name}
                 </h3>
                 
-                <p className="text-accent text-lg font-bold mb-4">
+                <p className="text-accent-text text-lg font-bold mb-4">
                   {founder.role} &bull; <span className="text-foreground/90 font-medium">{founder.expertise}</span>
                 </p>
 
@@ -393,15 +374,15 @@ export function TeamSection({
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
                   <div className="bg-background/60 border border-border/60 rounded-2xl p-4 text-center">
                     <span className="block text-2xl font-black text-foreground">15+</span>
-                    <span className="text-[11px] font-semibold text-accent uppercase tracking-wider">Years Experience</span>
+                    <span className="text-[11px] font-semibold text-accent-text uppercase tracking-wider">Years Experience</span>
                   </div>
                   <div className="bg-background/60 border border-border/60 rounded-2xl p-4 text-center">
                     <span className="block text-2xl font-black text-foreground">10,000+</span>
-                    <span className="text-[11px] font-semibold text-accent uppercase tracking-wider">Devices Fixed</span>
+                    <span className="text-[11px] font-semibold text-accent-text uppercase tracking-wider">Devices Fixed</span>
                   </div>
                   <div className="bg-background/60 border border-border/60 rounded-2xl p-4 text-center">
                     <span className="block text-2xl font-black text-foreground">Level 3</span>
-                    <span className="text-[11px] font-semibold text-accent uppercase tracking-wider">Logic Board Master</span>
+                    <span className="text-[11px] font-semibold text-accent-text uppercase tracking-wider">Logic Board Master</span>
                   </div>
                 </div>
 
@@ -448,7 +429,7 @@ export function TeamSection({
               key={member.id || idx}
               maxTilt={6}
               scale={1.02}
-              glareColor="#a8d946"
+              glareColor="#FCC50C"
               glareMaxOpacity={0.12}
               className="h-full"
             >
@@ -474,16 +455,16 @@ export function TeamSection({
 
                 {/* Information Body */}
                 <div className="p-6 sm:p-8 flex flex-col flex-1">
-                  <p className="text-accent font-bold text-xs uppercase tracking-wider mb-1.5">
+                  <p className="text-accent-text font-bold text-xs uppercase tracking-wider mb-1.5">
                     {member.role}
                   </p>
 
-                  <h4 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent transition-colors">
+                  <h4 className="text-2xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent-text transition-colors">
                     {member.name}
                   </h4>
 
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-accent/10 border border-accent/20 text-foreground/90 text-xs font-semibold mb-4 w-fit">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-accent shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-accent-text shrink-0" />
                     <span>{member.expertise}</span>
                   </div>
 
@@ -545,7 +526,7 @@ export function TeamSection({
                 key={member.id || idx}
                 maxTilt={6}
                 scale={1.02}
-                glareColor="#a8d946"
+                glareColor="#FCC50C"
                 glareMaxOpacity={0.12}
                 className="h-full"
               >
@@ -571,16 +552,16 @@ export function TeamSection({
 
                   {/* Information Body */}
                   <div className="p-6 sm:p-7 flex flex-col flex-1">
-                    <p className="text-accent font-bold text-xs uppercase tracking-wider mb-1.5">
+                    <p className="text-accent-text font-bold text-xs uppercase tracking-wider mb-1.5">
                       {member.role}
                     </p>
 
-                    <h4 className="text-xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent transition-colors">
+                    <h4 className="text-xl font-bold text-foreground mb-3 leading-tight group-hover:text-accent-text transition-colors">
                       {member.name}
                     </h4>
 
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-accent/10 border border-accent/20 text-foreground/90 text-xs font-semibold mb-4 w-fit">
-                      <Wrench className="w-3.5 h-3.5 text-accent shrink-0" />
+                      <Wrench className="w-3.5 h-3.5 text-accent-text shrink-0" />
                       <span>{member.expertise}</span>
                     </div>
 

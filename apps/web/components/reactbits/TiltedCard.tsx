@@ -22,7 +22,7 @@ export function TiltedCard({
   perspective = 1000,
   glareEnable = true,
   glareMaxOpacity = 0.15,
-  glareColor = "#a8d946",
+  glareColor = "#FCC50C",
   className = "",
   style,
   ...props

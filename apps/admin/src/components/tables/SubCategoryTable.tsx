@@ -63,7 +63,11 @@ export default function SubCategoryTable() {
           : []
       );
     } catch (err: any) {
-      console.error("Failed to fetch sub-categories", err);
+      if (err?.code === "ERR_NETWORK" || err?.message === "Network Error") {
+        console.warn("[SubCategoryTable] Network warning:", err.message);
+      } else {
+        console.warn("Failed to fetch sub-categories", err?.message || err);
+      }
       setError(err?.response?.data?.message || err?.message || "Failed to fetch sub-categories");
       setSubCategories([]);
     } finally {

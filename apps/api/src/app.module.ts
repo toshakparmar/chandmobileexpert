@@ -22,6 +22,7 @@ import { TestimonialsModule } from './testimonials/testimonials.module';
 import { CartModule } from './cart/cart.module';
 import { WishlistModule } from './wishlist/wishlist.module';
 import { PaymentsModule } from './payments/payments.module';
+import { AnalyticsModule } from './analytics/analytics.module';
 
 @Module({
   imports: [
@@ -50,6 +51,7 @@ import { PaymentsModule } from './payments/payments.module';
     TestimonialsModule,
     CartModule,
     WishlistModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
   providers: [

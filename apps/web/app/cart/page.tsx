@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import { useCartStore } from "@/store/cartStore";
 import {
   Store,
@@ -59,7 +59,7 @@ export default function CartPage() {
     <div className="min-h-screen bg-background relative pt-6 sm:pt-8 pb-20 overflow-x-hidden">
       {/* Subtle background ambient glow matching overall site design */}
       <div className="pointer-events-none absolute top-16 right-1/4 w-[500px] h-[500px] bg-accent/5 dark:bg-accent/[0.04] rounded-full blur-3xl -z-10" />
-      <div className="pointer-events-none absolute top-96 left-10 w-[400px] h-[400px] bg-emerald-500/5 dark:bg-emerald-500/[0.03] rounded-full blur-3xl -z-10" />
+      <div className="pointer-events-none absolute top-96 left-10 w-[400px] h-[400px] bg-brand-500/5 dark:bg-brand-500/[0.03] rounded-full blur-3xl -z-10" />
 
       {/* Section Container: max-w-[1360px] */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -67,24 +67,7 @@ export default function CartPage() {
         {/* Top Header Bar for Cart Module (matching Account layout) */}
         <div className="flex flex-col min-[480px]:flex-row items-start min-[480px]:items-center justify-between gap-3.5 pb-6 mb-6 border-b border-border/70 dark:border-white/[0.08]">
           <Link href="/" className="flex items-center gap-3 group shrink-0" title="Return to Home">
-            <div className="relative flex items-center justify-center w-[150px] sm:w-[210px]">
-              <Image
-                src="/images/logo/logo.png"
-                alt="Chand Mobile Expert"
-                width={210}
-                height={70}
-                className="w-full h-auto object-contain dark:hidden"
-                priority
-              />
-              <Image
-                src="/images/logo/dark-logo.png"
-                alt="Chand Mobile Expert"
-                width={210}
-                height={70}
-                className="w-full h-auto object-contain hidden dark:block"
-                priority
-              />
-            </div>
+            <Logo className="h-11 w-11 sm:h-14 sm:w-14" size={112} priority />
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-2.5 w-full min-[480px]:w-auto justify-end">

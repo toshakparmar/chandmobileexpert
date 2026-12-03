@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import Image from "next/image";
 import { api } from "@/lib/api";
+import { Logo } from "@/components/common/Logo";
 
 export default function UserMetaCard() {
   const [profile, setProfile] = useState({
@@ -44,15 +44,7 @@ export default function UserMetaCard() {
         <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
           <div className="flex flex-col items-center w-full gap-6 xl:flex-row">
             <div className="w-20 h-20 overflow-hidden border border-gray-200 rounded-full dark:border-gray-800 flex items-center justify-center bg-gray-50 dark:bg-gray-800">
-              <Image
-                width={80}
-                height={80}
-                src="/images/logo/logo.png"
-                alt="user"
-                className="object-contain"
-                style={{ width: "auto", height: "auto" }}
-                unoptimized={true}
-              />
+              <Logo className="h-20 w-20" size={80} />
             </div>
             <div className="order-3 xl:order-2">
               <h4 className="mb-2 text-lg font-semibold text-center text-gray-800 dark:text-white/90 xl:text-left">

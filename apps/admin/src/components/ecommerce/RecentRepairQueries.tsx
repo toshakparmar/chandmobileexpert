@@ -49,7 +49,7 @@ export default function RecentRepairQueries({ queries = [] }: RecentRepairQuerie
           </div>
           <Link
             href="/repair-queries"
-            className="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400"
+            className="text-xs font-semibold text-brand-800 hover:text-[#0A0A0A] dark:text-brand-400"
           >
             All Repairs &rarr;
           </Link>

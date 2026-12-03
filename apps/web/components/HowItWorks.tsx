@@ -39,17 +39,17 @@ export function HowItWorks() {
         {/* Sticky Sidebar */}
         <div className="lg:sticky lg:top-48 lg:h-fit lg:self-start">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
+            <Sparkles className="w-3.5 h-3.5 text-accent-text" />
             <DecryptedText
               text="Streamlined Repair Workflow"
               speed={28}
-              className="text-xs font-bold text-accent uppercase tracking-wider"
-              encryptedClassName="text-accent/60 font-mono"
+              className="text-xs font-bold text-accent-text uppercase tracking-wider"
+              encryptedClassName="text-accent-text/60 font-mono"
             />
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-semibold tracking-tight text-foreground mb-4">
             How it{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
               works
             </GradientText>
           </h2>

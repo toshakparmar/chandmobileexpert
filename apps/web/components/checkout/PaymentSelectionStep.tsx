@@ -51,12 +51,32 @@ export function PaymentSelectionStep({
   const [utrError, setUtrError] = useState<string | null>(null);
   const [timeLeft, setTimeLeft] = useState<string>("15:00");
 
-  // Timer countdown if live payment data has expiry
+  const effectivePaymentData = livePaymentData || {
+    paymentId: "live-upi-checkout",
+    orderId: "cme-pending",
+    amountRupees: total,
+    vpa: "chandmobile@upi",
+    payeeName: "Chand Mobile Expert",
+    upiUri: `upi://pay?pa=chandmobile@upi&pn=${encodeURIComponent(
+      "Chand Mobile Expert"
+    )}&am=${total.toFixed(2)}&cu=INR&tn=${encodeURIComponent(
+      "Payment for Mobile Accessories"
+    )}`,
+    qrDataUrl: `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=8&data=${encodeURIComponent(
+      `upi://pay?pa=chandmobile@upi&pn=Chand%20Mobile%20Expert&am=${total.toFixed(
+        2
+      )}&cu=INR&tn=Payment%20for%20Mobile%20Accessories`
+    )}`,
+    expiresAt: new Date(Date.now() + 20 * 60 * 1000).toISOString(),
+  };
+
+  // Timer countdown if payment data has expiry
   useEffect(() => {
-    if (!livePaymentData?.expiresAt) return;
+    const targetExpiresAt = effectivePaymentData?.expiresAt;
+    if (!targetExpiresAt) return;
 
     const interval = setInterval(() => {
-      const remainingMs = new Date(livePaymentData.expiresAt).getTime() - Date.now();
+      const remainingMs = new Date(targetExpiresAt).getTime() - Date.now();
       if (remainingMs <= 0) {
         setTimeLeft("00:00 (Expired)");
         clearInterval(interval);
@@ -68,7 +88,7 @@ export function PaymentSelectionStep({
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [livePaymentData?.expiresAt]);
+  }, [effectivePaymentData?.expiresAt]);
 
   const handleCopyVpa = (vpa: string) => {
     navigator.clipboard.writeText(vpa);
@@ -98,21 +118,21 @@ export function PaymentSelectionStep({
           onClick={() => onSelectMethod("upi")}
           className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${
             selectedMethod === "upi"
-              ? "border-accent bg-accent/5 dark:bg-accent/[0.08] shadow-sm ring-2 ring-accent/60"
+              ? "border-slate-950 dark:border-accent bg-foreground/[0.03] dark:bg-accent/[0.06] shadow-sm ring-1 ring-slate-950 dark:ring-accent"
               : "border-border/70 dark:border-white/10 bg-foreground/[0.015] dark:bg-white/[0.02] hover:border-foreground/30 dark:hover:border-white/20"
           }`}
         >
           <div className="flex items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-accent/15 text-slate-900 dark:text-accent flex items-center justify-center font-bold text-xs shrink-0">
-                <Wallet className="w-5 h-5 text-accent" />
+              <div className="w-9 h-9 rounded-xl bg-foreground/10 text-foreground flex items-center justify-center font-bold text-xs shrink-0">
+                <Wallet className="w-5 h-5 text-foreground" />
               </div>
               <div>
                 <span className="text-sm font-bold text-foreground block">UPI / QR Code</span>
-                <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Zero Surcharge • Fast Approval</span>
+                <span className="text-[11px] text-muted-foreground font-semibold">Zero Surcharge • Fast Approval</span>
               </div>
             </div>
-            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-accent text-slate-950 uppercase tracking-wider">
+            <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-950 text-white dark:bg-accent dark:text-black uppercase tracking-wider font-extrabold">
               Recommended
             </span>
           </div>
@@ -126,7 +146,7 @@ export function PaymentSelectionStep({
           onClick={() => onSelectMethod("cod")}
           className={`p-5 rounded-2xl border transition-all cursor-pointer relative ${
             selectedMethod === "cod"
-              ? "border-accent bg-accent/5 dark:bg-accent/[0.08] shadow-sm ring-2 ring-accent/60"
+              ? "border-slate-950 dark:border-accent bg-foreground/[0.03] dark:bg-accent/[0.06] shadow-sm ring-1 ring-slate-950 dark:ring-accent"
               : "border-border/70 dark:border-white/10 bg-foreground/[0.015] dark:bg-white/[0.02] hover:border-foreground/30 dark:hover:border-white/20"
           }`}
         >
@@ -150,21 +170,21 @@ export function PaymentSelectionStep({
         </div>
       </div>
 
-      {/* UPI Dynamic QR View (When Live Payment Data is Active) */}
-      {selectedMethod === "upi" && livePaymentData && (
-        <div className="p-6 rounded-2xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-accent/40 shadow-sm space-y-5 animate-in fade-in duration-300">
+      {/* UPI Dynamic QR View (Always Active when UPI is Selected) */}
+      {selectedMethod === "upi" && (
+        <div className="p-6 rounded-2xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border shadow-sm space-y-5 animate-in fade-in duration-300">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pb-3 border-b border-border/70 dark:border-white/10">
             <div>
               <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
-                <QrCode className="w-4 h-4 text-accent" />
-                <span>Scan to Pay ₹{livePaymentData.amountRupees.toLocaleString("en-IN")}</span>
+                <QrCode className="w-4 h-4 text-foreground" />
+                <span>Scan to Pay ₹{effectivePaymentData.amountRupees.toLocaleString("en-IN")}</span>
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Payee: <strong className="text-foreground">{livePaymentData.payeeName}</strong>
+                Payee: <strong className="text-foreground">{effectivePaymentData.payeeName}</strong>
               </p>
             </div>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-foreground/[0.05] dark:bg-white/[0.06] text-xs font-mono font-semibold text-muted-foreground">
-              <Clock className="w-3.5 h-3.5 text-accent" />
+              <Clock className="w-3.5 h-3.5 text-foreground" />
               <span>Expires in: {timeLeft}</span>
             </div>
           </div>
@@ -173,7 +193,7 @@ export function PaymentSelectionStep({
             {/* QR Code Container */}
             <div className="p-3 bg-white rounded-2xl shadow-md border border-slate-200 shrink-0 text-center">
               <img
-                src={livePaymentData.qrDataUrl}
+                src={effectivePaymentData.qrDataUrl}
                 alt="UPI Dynamic QR Code"
                 className="w-48 h-48 mx-auto object-contain"
               />
@@ -190,11 +210,11 @@ export function PaymentSelectionStep({
                 </span>
                 <div className="flex items-center gap-2">
                   <code className="text-xs font-mono font-bold px-3 py-1.5 rounded-xl bg-foreground/[0.04] dark:bg-white/[0.06] text-foreground border border-border/60">
-                    {livePaymentData.vpa}
+                    {effectivePaymentData.vpa}
                   </code>
                   <button
                     type="button"
-                    onClick={() => handleCopyVpa(livePaymentData.vpa)}
+                    onClick={() => handleCopyVpa(effectivePaymentData.vpa)}
                     className="p-1.5 rounded-lg border border-border/70 hover:bg-foreground/[0.05] transition-colors cursor-pointer text-muted-foreground hover:text-foreground"
                     title="Copy UPI ID"
                   >
@@ -210,8 +230,8 @@ export function PaymentSelectionStep({
               {/* Mobile Deep-Link */}
               <div>
                 <a
-                  href={livePaymentData.upiUri}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent text-slate-950 font-bold text-xs hover:bg-[#bbf055] transition-all shadow-xs"
+                  href={effectivePaymentData.upiUri}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950 hover:bg-black text-white dark:bg-accent dark:hover:bg-accent/90 dark:text-black font-extrabold text-xs transition-all shadow-xs"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open Any UPI App (PhonePe / GPay)</span>
@@ -235,7 +255,7 @@ export function PaymentSelectionStep({
                   <button
                     type="submit"
                     disabled={isSubmittingUtr || utrInput.length !== 12}
-                    className="px-4 h-10 rounded-xl bg-foreground text-background dark:bg-white dark:text-slate-950 font-bold text-xs transition-opacity hover:opacity-90 disabled:opacity-50 cursor-pointer flex items-center gap-1.5 shrink-0"
+                    className="px-4 h-10 rounded-xl bg-slate-950 text-white hover:bg-black dark:bg-accent dark:hover:bg-accent/90 dark:text-black font-extrabold text-xs transition-all disabled:opacity-50 cursor-pointer flex items-center gap-1.5 shrink-0 shadow-xs"
                   >
                     {isSubmittingUtr ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -261,10 +281,10 @@ export function PaymentSelectionStep({
       )}
 
       {/* Trust Notice */}
-      <div className="p-3.5 rounded-xl bg-accent/5 dark:bg-accent/[0.04] border border-accent/20 flex items-center gap-2.5 text-xs text-foreground">
-        <ShieldCheck className="w-4 h-4 text-accent shrink-0" />
+      <div className="p-3.5 rounded-xl bg-foreground/[0.03] border border-border flex items-center gap-2.5 text-xs text-foreground">
+        <ShieldCheck className="w-4 h-4 text-foreground shrink-0" />
         <span>
-          100% Genuine Parts Guarantee with standard 1-Year Store Warranty on all replacements & accessories.
+          100% Genuine Parts Guarantee with standard 1-Year Store Warranty on all replacements &amp; accessories.
         </span>
       </div>
     </div>

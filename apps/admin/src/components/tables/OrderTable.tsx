@@ -70,7 +70,7 @@ export default function OrderTable() {
       const response = await api.get("/orders");
       setOrders(Array.isArray(response.data) ? response.data : []);
     } catch (err: any) {
-      console.error("Failed to fetch orders", err);
+      console.warn("Orders fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch orders");
       setOrders([]);
     } finally {
@@ -203,7 +203,7 @@ export default function OrderTable() {
               }}
               className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition shrink-0 ${
                 statusFilter === st
-                  ? "bg-brand-500 text-white shadow-sm"
+                  ? "bg-brand-500 text-[#0A0A0A] font-bold shadow-sm"
                   : "bg-gray-100 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300"
               }`}
             >

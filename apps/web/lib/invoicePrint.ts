@@ -98,7 +98,7 @@ export function printTaxInvoice(invoice: PrintableInvoiceData, customerName: str
     return;
   }
 
-  const logoUrl = `${window.location.origin}/images/logo/logo.png`;
+  const logoUrl = `${window.location.origin}/images/logo/cme-logo.png`;
   const amountInWords = numberToWordsINR(invoice.totalAmount);
   const taxableValue = (invoice.totalAmount / 1.18).toFixed(2);
   const gstValue = (invoice.totalAmount - invoice.totalAmount / 1.18).toFixed(2);
@@ -183,8 +183,8 @@ export function printTaxInvoice(invoice: PrintableInvoiceData, customerName: str
     }
     .logo {
       height: 56px;
-      width: auto;
-      max-width: 300px;
+      width: 56px;
+      border-radius: 9999px;
       object-fit: contain;
       display: block;
     }

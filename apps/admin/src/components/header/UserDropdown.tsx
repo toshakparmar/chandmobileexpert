@@ -52,7 +52,7 @@ export default function UserDropdown() {
         onClick={toggleDropdown} 
         className="flex items-center text-gray-700 dark:text-gray-400 dropdown-toggle"
       >
-        <span className="mr-3 overflow-hidden rounded-full h-11 w-11 flex items-center justify-center bg-brand-100 text-brand-600 font-bold">
+        <span className="mr-3 overflow-hidden rounded-full h-11 w-11 flex items-center justify-center bg-brand-100 text-[#0A0A0A] font-bold">
           {displayName.charAt(0)}
         </span>
 

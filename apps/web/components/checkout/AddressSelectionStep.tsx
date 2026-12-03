@@ -36,7 +36,7 @@ export function AddressSelectionStep({
       case "OTHER":
         return <Building2 className="w-3.5 h-3.5 text-purple-500" />;
       default:
-        return <Home className="w-3.5 h-3.5 text-emerald-500" />;
+        return <Home className="w-3.5 h-3.5 text-foreground" />;
     }
   };
 
@@ -51,7 +51,7 @@ export function AddressSelectionStep({
               onClick={() => onSelectAddress(addr.id)}
               className={`relative p-4 rounded-2xl border transition-all cursor-pointer text-left flex flex-col justify-between ${
                 isSelected
-                  ? "border-accent bg-accent/5 dark:bg-accent/[0.06] shadow-2xs ring-1 ring-accent"
+                  ? "border-slate-950 dark:border-accent bg-foreground/[0.03] dark:bg-accent/[0.06] shadow-xs ring-1 ring-slate-950 dark:ring-accent"
                   : "border-border/70 dark:border-white/10 bg-foreground/[0.015] dark:bg-white/[0.02] hover:border-foreground/30 dark:hover:border-white/20"
               }`}
             >
@@ -62,7 +62,7 @@ export function AddressSelectionStep({
                     <span className="capitalize">{addr.type?.toLowerCase() || "Home"}</span>
                   </div>
                   {addr.isDefault && (
-                    <span className="text-[10px] font-bold text-accent px-1.5 py-0.5 rounded-md bg-accent/10">
+                    <span className="text-[10px] font-bold text-foreground dark:text-accent px-1.5 py-0.5 rounded-md bg-foreground/10 dark:bg-accent/20">
                       Default
                     </span>
                   )}
@@ -85,17 +85,19 @@ export function AddressSelectionStep({
               </div>
 
               <div className="mt-3 pt-2.5 border-t border-border/50 dark:border-white/5 flex items-center justify-between">
-                <span className="text-[11px] font-medium text-muted-foreground">
+                <span className={`text-[11px] font-semibold ${isSelected ? "text-foreground dark:text-accent" : "text-muted-foreground"}`}>
                   {isSelected ? "Selected Address" : "Click to Deliver Here"}
                 </span>
                 <div
                   className={`w-4 h-4 rounded-full border flex items-center justify-center transition-colors ${
                     isSelected
-                      ? "border-accent bg-accent text-slate-950"
+                      ? "border-slate-950 bg-slate-950 text-white dark:border-accent dark:bg-accent dark:text-black"
                       : "border-border dark:border-white/20"
                   }`}
                 >
-                  {isSelected && <CheckCircle2 className="w-3.5 h-3.5 fill-accent text-slate-950" />}
+                  {isSelected && (
+                    <CheckCircle2 className="w-3.5 h-3.5 fill-slate-950 text-white dark:fill-accent dark:text-black" />
+                  )}
                 </div>
               </div>
             </div>
@@ -107,9 +109,9 @@ export function AddressSelectionStep({
         <button
           type="button"
           onClick={onAddNew}
-          className="w-full py-2.5 px-4 rounded-xl border border-dashed border-border/80 dark:border-white/20 hover:border-accent text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors flex items-center justify-center gap-2 cursor-pointer"
+          className="w-full py-2.5 px-4 rounded-xl border border-dashed border-border/80 dark:border-white/20 hover:border-slate-900 dark:hover:border-accent text-xs font-semibold text-muted-foreground hover:text-foreground dark:hover:text-accent transition-colors flex items-center justify-center gap-2 cursor-pointer"
         >
-          <MapPin className="w-3.5 h-3.5 text-accent" />
+          <MapPin className="w-3.5 h-3.5 text-foreground dark:text-accent" />
           <span>+ Add New Delivery Address</span>
         </button>
       </div>

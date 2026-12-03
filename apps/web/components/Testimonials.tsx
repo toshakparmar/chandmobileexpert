@@ -7,32 +7,43 @@ import { GradientText } from "@/components/reactbits/GradientText";
 import { DecryptedText } from "@/components/reactbits/DecryptedText";
 import { TiltedCard } from "@/components/reactbits/TiltedCard";
 import { Magnet } from "@/components/reactbits/Magnet";
+import { testimonials as fallbackTestimonials } from "@/lib/data";
 import { Star, Quote, Sparkles } from "lucide-react";
 
 export function Testimonials() {
-  const [testimonials, setTestimonials] = useState<any[]>([]);
+  const [testimonials, setTestimonials] = useState<any[]>(
+    fallbackTestimonials.map((t) => ({
+      id: t.id,
+      name: t.name,
+      content: t.quote,
+      avatar: t.avatar,
+      role: t.role,
+      brandName: t.brandName,
+      rating: 5,
+    }))
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchTestimonials = async () => {
       try {
         let rawData: any[] = [];
         try {
-          const res = await fetch('/api/testimonials');
+          const res = await fetch("/api/testimonials");
           if (res.ok) {
             rawData = await res.json();
           }
-        } catch (e) {
-          console.warn("Failed to fetch /api/testimonials, trying api client:", e);
-        }
+        } catch {}
 
         if (!rawData || rawData.length === 0) {
-          const response = await api.get('/testimonials');
-          if (response.data && Array.isArray(response.data)) {
-            rawData = response.data;
-          }
+          try {
+            const response = await api.get("/testimonials");
+            if (response.data && Array.isArray(response.data)) {
+              rawData = response.data;
+            }
+          } catch {}
         }
 
         if (Array.isArray(rawData) && rawData.length > 0) {
@@ -47,8 +58,8 @@ export function Testimonials() {
           }));
           setTestimonials(mapped);
         }
-      } catch (error) {
-        console.error("Failed to fetch testimonials:", error);
+      } catch {
+        // Fallback already initialized in state
       } finally {
         setLoading(false);
       }
@@ -95,17 +106,17 @@ export function Testimonials() {
       <div className="mx-auto max-w-5xl">
         <div className="mb-10 sm:mb-14 lg:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-            <Sparkles className="w-3.5 h-3.5 text-accent" />
+            <Sparkles className="w-3.5 h-3.5 text-accent-text" />
             <DecryptedText
               text="Verified Customer Stories"
               speed={28}
-              className="text-xs font-bold text-accent uppercase tracking-wider"
-              encryptedClassName="text-accent/60 font-mono"
+              className="text-xs font-bold text-accent-text uppercase tracking-wider"
+              encryptedClassName="text-accent-text/60 font-mono"
             />
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl leading-tight font-medium text-foreground">
             Trusted by device owners across the{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#facc15", "#a8d946"]} animationSpeed={7}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"]} animationSpeed={7}>
               Tri-City
             </GradientText>
           </h2>
@@ -135,7 +146,7 @@ export function Testimonials() {
                   >
                     <div
                       className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-full transition-colors duration-500 sm:h-16 sm:w-16 lg:h-20 lg:w-20"
-                      style={{ backgroundColor: isSelected ? "#a8d946" : "transparent" }}
+                      style={{ backgroundColor: isSelected ? "#FCC50C" : "transparent" }}
                     >
                       <Image
                         alt={t.name}
@@ -158,7 +169,7 @@ export function Testimonials() {
                           cy="50"
                           r="48"
                           fill="none"
-                          stroke="#a8d946"
+                          stroke="#FCC50C"
                           strokeWidth="1.5"
                           opacity="0.2"
                         />
@@ -167,7 +178,7 @@ export function Testimonials() {
                           cy="50"
                           r="48"
                           fill="none"
-                          stroke="#a8d946"
+                          stroke="#FCC50C"
                           strokeWidth="1.5"
                           strokeDasharray="301.59289474462014"
                           strokeLinecap="round"
@@ -207,7 +218,7 @@ export function Testimonials() {
                 <div className="text-base font-bold text-foreground">
                   {activeTestimonial?.name}
                 </div>
-                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent/15 text-accent border border-accent/20">
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent/15 text-accent-text border border-accent/30">
                   {activeTestimonial?.role || "Verified Customer"}
                 </span>
               </div>

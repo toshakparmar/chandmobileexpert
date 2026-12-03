@@ -25,10 +25,10 @@ export const EcommerceMetrics = ({
       {/* Total Revenue */}
       <div className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-brand-300 dark:border-gray-800 dark:bg-white/[0.03] dark:hover:border-brand-700">
         <div className="flex items-center justify-between">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-950/40 dark:text-brand-400">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-800 dark:bg-brand-950/40 dark:text-brand-400">
             <span className="text-xl font-bold">₹</span>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-950/60 dark:text-brand-300">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800 dark:bg-brand-950/60 dark:text-brand-300">
             <ArrowUpIcon className="h-3 w-3" />
             Live
           </span>
@@ -52,7 +52,7 @@ export const EcommerceMetrics = ({
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-light-50 text-blue-light-600 dark:bg-blue-light-950/40 dark:text-blue-light-400">
             <BoxIconLine className="h-5 w-5" />
           </div>
-          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-800 dark:group-hover:text-brand-400 transition">
             View &rarr;
           </span>
         </div>
@@ -140,7 +140,7 @@ export const EcommerceMetrics = ({
               />
             </svg>
           </div>
-          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-800 dark:group-hover:text-brand-400 transition">
             View &rarr;
           </span>
         </div>
@@ -175,7 +175,7 @@ export const EcommerceMetrics = ({
               />
             </svg>
           </div>
-          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-800 dark:group-hover:text-brand-400 transition">
             Store &rarr;
           </span>
         </div>
@@ -195,10 +195,10 @@ export const EcommerceMetrics = ({
         className="group rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:shadow-md hover:border-brand-300 dark:border-gray-800 dark:bg-white/[0.03] dark:hover:border-brand-700"
       >
         <div className="flex items-center justify-between">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-800 dark:bg-brand-950/40 dark:text-brand-400">
             <GroupIcon className="h-5 w-5" />
           </div>
-          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition">
+          <span className="text-xs font-medium text-gray-400 group-hover:text-brand-800 dark:group-hover:text-brand-400 transition">
             Users &rarr;
           </span>
         </div>

@@ -53,7 +53,7 @@ export default function ContactPage() {
         <div className="absolute inset-0 lg:inset-2.5 -z-10 rounded-bl-[2rem] rounded-br-[2rem] lg:rounded-bl-[2.5rem] lg:rounded-br-[2.5rem] overflow-hidden">
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url(/BG.jpg)" }}
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)" }}
           />
           <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
         </div>
@@ -71,7 +71,7 @@ export default function ContactPage() {
             </div>
             <h1 className="text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-6 drop-shadow-sm">
               Get in{" "}
-              <GradientText colors={["#a8d946", "#5eead4", "#facc15", "#a8d946"]} animationSpeed={7}>
+              <GradientText colors={["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"]} animationSpeed={7}>
                 Touch
               </GradientText>
             </h1>
@@ -92,9 +92,9 @@ export default function ContactPage() {
             {/* Left: Quick Communication Cards */}
             <div className="flex flex-col h-full justify-between gap-6">
               <div>
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-3">
-                  <Sparkles className="w-3.5 h-3.5 text-accent" />
-                  <span className="text-xs font-bold text-accent uppercase tracking-wider">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 mb-3">
+                  <Sparkles className="w-3.5 h-3.5 text-accent-text" />
+                  <span className="text-xs font-bold text-accent-text uppercase tracking-wider">
                     Instant Direct Channels
                   </span>
                 </div>
@@ -127,7 +127,7 @@ export default function ContactPage() {
                 </TiltedCard>
 
                 {/* Phone Card with TiltedCard */}
-                <TiltedCard maxTilt={8} scale={1.02} glareColor="#a8d946" glareMaxOpacity={0.16} className="h-full">
+                <TiltedCard maxTilt={8} scale={1.02} glareColor="#FCC50C" glareMaxOpacity={0.16} className="h-full">
                   <a
                     href={telLink()}
                     className="group flex flex-col p-6 rounded-3xl bg-card border border-border/60 hover:border-accent/50 shadow-sm hover:shadow-xl transition-all duration-300 h-full"
@@ -166,7 +166,7 @@ export default function ContactPage() {
 
             {/* Right: Address & Hours with SpotlightCard */}
             <SpotlightCard
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.12}
               spotlightSize={320}
               borderGlow={0.4}
@@ -222,7 +222,7 @@ export default function ContactPage() {
             
             {/* Left: Contact Form Wrapped in SpotlightCard */}
             <SpotlightCard
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.08}
               spotlightSize={300}
               borderGlow={0.35}
@@ -336,16 +336,21 @@ export default function ContactPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent pointer-events-none z-10" />
               
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-20 pointer-events-none">
-                <div className="bg-background/85 backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl shadow-2xl border border-white/20 dark:border-white/10 flex items-center justify-between gap-3">
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 z-20">
+                <a
+                  href="https://maps.app.goo.gl/RuoEW7XNFULpRFvd6?g_st=awb"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="bg-background/90 hover:bg-background backdrop-blur-xl p-3.5 sm:p-5 rounded-2xl shadow-2xl border border-border/60 dark:border-white/10 flex items-center justify-between gap-3 transition-colors group/map"
+                >
                   <div className="min-w-0">
                     <p className="font-bold text-foreground text-xs sm:text-sm truncate">{profile.companyName}</p>
                     <p className="text-foreground/70 text-[11px] sm:text-xs truncate">{profile.address}</p>
                   </div>
-                  <div className="w-9 h-9 sm:w-11 sm:h-11 bg-accent rounded-xl flex items-center justify-center shadow-lg shrink-0">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 bg-accent rounded-xl flex items-center justify-center shadow-lg shrink-0 group-hover/map:scale-105 transition-transform">
                     <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-black" />
                   </div>
-                </div>
+                </a>
               </div>
             </div>
 
@@ -356,10 +361,10 @@ export default function ContactPage() {
 
       {/* ── CTA Banner with StarBorder & Magnet ── */}
       <section className="relative w-full max-w-5xl mx-auto px-4 sm:px-0">
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-black/10 bg-black">
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
           <div
-            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-40 blur-sm scale-110"
-            style={{ backgroundImage: "url(/BG.jpg)", backgroundSize: "cover" }}
+            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-45 blur-sm scale-110"
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)", backgroundSize: "cover" }}
             aria-hidden="true"
           />
           <div className="relative z-10 flex flex-col items-center text-center px-6 py-12 sm:px-12 sm:py-20">

@@ -10,11 +10,13 @@ export interface CartItem {
   image: string;
   quantity: number;
   category: string;
+  originalPrice?: number;
+  slug?: string;
 }
 
 interface CartState {
   items: CartItem[];
-  addItem: (item: CartItem) => void;
+  addItem: (item: Omit<CartItem, "quantity"> & { quantity?: number }) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -38,26 +40,28 @@ export const useCartStore = create<CartState>()(
       wishlist: [],
       
       addItem: async (newItem) => {
+        const qty = newItem.quantity && newItem.quantity > 0 ? newItem.quantity : 1;
+        const completeItem: CartItem = { ...newItem, quantity: qty };
         const token = Cookies.get("user_access_token");
         if (token) {
           try {
-            await api.post('/cart/items', { productId: newItem.id, quantity: newItem.quantity });
-          } catch (error) {
-            console.error("Failed to add to cart on server", error);
+            await api.post('/cart/items', { productId: completeItem.id, quantity: qty });
+          } catch {
+            // Keep local state intact if backend sync is unavailable
           }
         }
         set((state) => {
-          const existingItem = state.items.find((item) => item.id === newItem.id);
+          const existingItem = state.items.find((item) => item.id === completeItem.id);
           if (existingItem) {
             return {
               items: state.items.map((item) =>
-                item.id === newItem.id
-                  ? { ...item, quantity: item.quantity + newItem.quantity }
+                item.id === completeItem.id
+                  ? { ...item, quantity: item.quantity + qty }
                   : item
               ),
             };
           }
-          return { items: [...state.items, newItem] };
+          return { items: [...state.items, completeItem] };
         });
       },
       
@@ -66,8 +70,8 @@ export const useCartStore = create<CartState>()(
         if (token) {
           try {
             await api.delete(`/cart/items/${id}`);
-          } catch (error) {
-            console.error("Failed to remove item on server", error);
+          } catch {
+            // Keep local state intact if backend sync is unavailable
           }
         }
         set((state) => ({
@@ -84,8 +88,8 @@ export const useCartStore = create<CartState>()(
         if (token) {
           try {
             await api.patch(`/cart/items/${id}`, { quantity });
-          } catch (error) {
-            console.error("Failed to update quantity on server", error);
+          } catch {
+            // Keep local state intact if backend sync is unavailable
           }
         }
         set((state) => ({
@@ -100,8 +104,8 @@ export const useCartStore = create<CartState>()(
         if (token) {
           try {
             await api.delete('/cart');
-          } catch (error) {
-            console.error("Failed to clear cart on server", error);
+          } catch {
+            // Silently ignore if backend is offline
           }
         }
         set({ items: [] });
@@ -126,8 +130,8 @@ export const useCartStore = create<CartState>()(
             } else {
               await api.post('/wishlist/items', { productId });
             }
-          } catch (error) {
-            console.error("Failed to toggle wishlist on server", error);
+          } catch {
+            // Keep local wishlist intact if backend sync is unavailable
           }
         }
 
@@ -184,8 +188,8 @@ export const useCartStore = create<CartState>()(
              }));
              set({ items: mappedItems });
           }
-        } catch (error) {
-          console.error("Failed to sync cart", error);
+        } catch {
+          // Keep local cart items intact if backend sync is unavailable
         }
       },
 
@@ -197,8 +201,8 @@ export const useCartStore = create<CartState>()(
           if (Array.isArray(data)) {
             set({ wishlist: data.map((w: any) => w.productId) });
           }
-        } catch (error) {
-          console.error("Failed to sync wishlist", error);
+        } catch {
+          // Silent fallback
         }
       }
     }),

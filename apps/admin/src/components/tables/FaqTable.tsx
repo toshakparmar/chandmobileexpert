@@ -54,7 +54,7 @@ export default function FaqTable() {
       const response = await api.get("/faqs");
       setFaqs(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
-      console.error("Failed to fetch FAQs", error);
+      console.warn("FAQs fetch notice:", error);
       setFaqs([]);
     } finally {
       setLoading(false);

@@ -47,7 +47,7 @@ export function CheckoutStepsBar({
             onClick={() => onStepChange?.(1)}
             className={`px-3 py-1.5 rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 ${
               currentStep === 1
-                ? "bg-foreground text-background dark:bg-white dark:text-slate-950 font-bold shadow-xs"
+                ? "bg-slate-950 text-white dark:bg-accent dark:text-black font-extrabold shadow-sm shadow-accent/20"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -64,7 +64,7 @@ export function CheckoutStepsBar({
             disabled={!canProceedToStep2 && currentStep === 1}
             className={`px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5 ${
               currentStep === 2
-                ? "bg-foreground text-background dark:bg-white dark:text-slate-950 font-bold shadow-xs cursor-pointer"
+                ? "bg-slate-950 text-white dark:bg-accent dark:text-black font-extrabold shadow-sm shadow-accent/20 cursor-pointer"
                 : canProceedToStep2
                 ? "text-muted-foreground hover:text-foreground cursor-pointer"
                 : "text-muted-foreground/40 cursor-not-allowed"

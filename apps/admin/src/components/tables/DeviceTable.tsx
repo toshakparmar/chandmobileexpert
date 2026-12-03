@@ -62,7 +62,7 @@ export default function DeviceTable() {
           : []
       );
     } catch (err: any) {
-      console.error("Failed to fetch devices", err);
+      console.warn("Device fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch devices");
       setDevices([]);
     } finally {

@@ -36,12 +36,14 @@ async function bootstrap() {
       'Accept',
       'Authorization',
       'Range',
+      'Idempotency-Key',
+      'idempotency-key',
     ],
     credentials: true,
     maxAge: 86400, // 24 hours preflight cache
   });
 
-  const port = process.env.PORT ?? 3000;
+  const port = process.env.PORT ?? 4000;
   await app.listen(port, '0.0.0.0');
   console.log(
     `Chand Mobile Expert Backend running on http://localhost:${port}`,

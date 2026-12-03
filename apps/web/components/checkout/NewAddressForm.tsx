@@ -155,7 +155,7 @@ export function NewAddressForm({
               onClick={() => onChange({ type: tag })}
               className={`px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
                 address.type === tag
-                  ? "border-accent bg-accent/10 text-accent font-bold ring-1 ring-accent"
+                  ? "border-slate-950 dark:border-accent bg-foreground/10 dark:bg-accent/15 text-foreground dark:text-accent font-extrabold ring-1 ring-slate-950 dark:ring-accent"
                   : "border-border/70 dark:border-white/10 text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -175,7 +175,7 @@ export function NewAddressForm({
             type="checkbox"
             checked={address.saveToProfile}
             onChange={(e) => onChange({ saveToProfile: e.target.checked })}
-            className="w-4 h-4 rounded-md border-border text-accent focus:ring-accent"
+            className="w-4 h-4 rounded-md border-border text-slate-950 focus:ring-slate-950 dark:text-accent dark:focus:ring-accent accent-accent cursor-pointer"
           />
           <span>Save this address to my profile for future orders</span>
         </label>

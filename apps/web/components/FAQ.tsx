@@ -20,22 +20,26 @@ export function FAQ() {
       try {
         let data: any[] = [];
         try {
-          const res = await fetch('/api/faqs');
+          const res = await fetch("/api/faqs");
           if (res.ok) data = await res.json();
         } catch {
           // ignore
         }
         if (!data || data.length === 0) {
-          const response = await api.get('/faqs');
-          if (response.data && Array.isArray(response.data)) {
-            data = response.data;
+          try {
+            const response = await api.get("/faqs");
+            if (response.data && Array.isArray(response.data)) {
+              data = response.data;
+            }
+          } catch {
+            // ignore
           }
         }
         if (Array.isArray(data) && data.length > 0) {
           setFaqsList(data.filter((f: any) => f.isActive !== false));
         }
-      } catch (error) {
-        console.error("Using fallback FAQs:", error);
+      } catch {
+        // Fallback already initialized in state
       }
     };
     fetchFaqs();
@@ -51,17 +55,17 @@ export function FAQ() {
         {/* Header */}
         <div className="mb-12 text-center sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-            <HelpCircle className="w-3.5 h-3.5 text-accent" />
+            <HelpCircle className="w-3.5 h-3.5 text-accent-text" />
             <DecryptedText
               text="Got Questions? We Have Answers"
               speed={28}
-              className="text-xs font-bold text-accent uppercase tracking-wider"
-              encryptedClassName="text-accent/60 font-mono"
+              className="text-xs font-bold text-accent-text uppercase tracking-wider"
+              encryptedClassName="text-accent-text/60 font-mono"
             />
           </div>
           <h2 className="mt-2 text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
             Everything you need to{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={9}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={9}>
               know
             </GradientText>
           </h2>

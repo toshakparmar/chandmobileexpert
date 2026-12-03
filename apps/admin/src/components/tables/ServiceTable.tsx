@@ -60,7 +60,7 @@ export default function ServiceTable() {
       const response = await api.get("/services");
       setServices(Array.isArray(response.data) ? response.data : []);
     } catch (err: any) {
-      console.error("Failed to fetch services", err);
+      console.warn("Services fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch services");
       setServices([]);
     } finally {

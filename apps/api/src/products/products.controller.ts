@@ -6,6 +6,7 @@ import {
   Delete,
   Param,
   Body,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { ProductsService } from './products.service';
@@ -18,14 +19,24 @@ import { Role } from '@prisma/client';
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  @Get()
-  findAll() {
-    return this.productsService.findAll();
+  @Get('search-suggest')
+  searchSuggest(@Query('q') q: string) {
+    return this.productsService.searchSuggest(q);
+  }
+
+  @Get(':idOrSlug/related')
+  getRelated(@Param('idOrSlug') idOrSlug: string) {
+    return this.productsService.getRelated(idOrSlug);
   }
 
   @Get(':idOrSlug')
   findOne(@Param('idOrSlug') idOrSlug: string) {
     return this.productsService.findOne(idOrSlug);
+  }
+
+  @Get()
+  findAll(@Query() query: any) {
+    return this.productsService.findAll(query);
   }
 
   @Post()

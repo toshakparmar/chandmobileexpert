@@ -20,7 +20,7 @@ export function TrueFocus({
   sentence = "Master Care Precision Repairs",
   manualMode = false,
   blurAmount = 4,
-  borderColor = "#a8d946",
+  borderColor = "#FCC50C",
   glowColor = "rgba(168, 217, 70, 0.4)",
   animationDuration = 0.4,
   pauseBetweenAnimations = 1.2,

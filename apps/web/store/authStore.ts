@@ -8,6 +8,7 @@ export interface UserProfile {
   firstName?: string;
   lastName?: string;
   profilePicture?: string;
+  role?: string;
   authMethod: "google" | "email" | "phone";
 }
 

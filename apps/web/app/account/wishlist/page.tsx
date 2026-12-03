@@ -205,7 +205,7 @@ export default function WishlistPage() {
             return (
               <SpotlightCard
                 key={product.id}
-                spotlightColor="#a8d946"
+                spotlightColor="#FCC50C"
                 intensity={0.05}
                 borderGlow={0.25}
                 className="group rounded-3xl border border-border/80 dark:border-white/[0.09] bg-foreground/[0.015] dark:bg-white/[0.02] p-4.5 flex flex-col justify-between hover:border-accent/50 hover:shadow-md transition-all duration-300"

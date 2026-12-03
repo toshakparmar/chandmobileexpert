@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Image from "next/image";
 import { Phone, MessageCircle, Mail, MapPin, Star, ArrowRight, ArrowDownRight } from "lucide-react";
+import { Logo } from "./Logo";
 import { businessConfig } from "@/config/business";
 import { useBusinessProfile } from "@/context/BusinessContext";
 
@@ -33,12 +33,13 @@ export function Footer() {
       {/* ── CTA Banner ── */}
       <div className="relative w-full max-w-5xl mx-auto px-4 sm:px-0">
         <div className="relative w-full rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-black/10">
-          {/* blurred BG */}
+          {/* Yellow-themed blurred BG */}
           <div
-            className="absolute inset-0 bg-center bg-no-repeat brightness-150 blur-sm scale-110"
-            style={{ backgroundImage: "url(/BG.jpg)", backgroundSize: "150%" }}
+            className="absolute inset-0 bg-center bg-no-repeat brightness-125 blur-sm scale-110 opacity-90"
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)", backgroundSize: "150%" }}
             aria-hidden="true"
           />
+          <div className="absolute inset-0 bg-white/35" aria-hidden="true" />
           <div className="relative z-10 flex flex-col items-center text-center px-6 py-12 sm:px-12 sm:py-16 lg:py-20">
             <h2 className="text-2xl sm:text-4xl lg:text-5xl text-black font-medium tracking-tight max-w-2xl mb-6 sm:mb-8 lg:mb-10">
               Restore your smartphone with certified master care
@@ -105,17 +106,11 @@ export function Footer() {
 
             {/* Brand Column */}
             <div className="flex flex-col gap-4">
-                <Link href="/" className="inline-flex">
-                <div className="relative flex items-center justify-center w-[180px] sm:w-[200px] bg-black p-3.5 rounded-2xl shadow-lg border border-white/10">
-                    <Image
-                      src="/images/logo/dark-logo.png"
-                      alt="Chand Mobile Expert Logo"
-                      width={180}
-                      height={60}
-                      className="w-full h-auto object-contain"
-                    />
-                  </div>
-                </Link>
+              <Link href="/" className="inline-flex">
+                <div className="relative flex items-center justify-center rounded-full shadow-lg">
+                  <Logo className="h-16 w-16 sm:h-20 sm:w-20" size={160} />
+                </div>
+              </Link>
               <p className="text-sm text-neutral-900/70 max-w-[260px] leading-relaxed">
                 {businessConfig.description}
               </p>

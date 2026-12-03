@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import {
   CheckCircle2,
   Package,
@@ -40,35 +40,18 @@ export function OrderSuccessView({
     <div className="min-h-screen bg-background relative pt-6 sm:pt-8 pb-20 overflow-x-hidden">
       {/* Background ambient glows */}
       <div className="pointer-events-none absolute top-16 right-1/4 w-[500px] h-[500px] bg-accent/5 dark:bg-accent/[0.04] rounded-full blur-3xl -z-10" />
-      <div className="pointer-events-none absolute top-96 left-10 w-[400px] h-[400px] bg-emerald-500/5 dark:bg-emerald-500/[0.03] rounded-full blur-3xl -z-10" />
+      <div className="pointer-events-none absolute top-96 left-10 w-[400px] h-[400px] bg-brand-500/5 dark:bg-brand-500/[0.03] rounded-full blur-3xl -z-10" />
 
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Bar */}
         <div className="flex flex-col min-[480px]:flex-row items-start min-[480px]:items-center justify-between gap-3.5 pb-6 mb-8 border-b border-border/70 dark:border-white/[0.08]">
           <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="relative flex items-center justify-center w-[150px] sm:w-[210px]">
-              <Image
-                src="/images/logo/logo.png"
-                alt="Chand Mobile Expert"
-                width={210}
-                height={70}
-                className="w-full h-auto object-contain dark:hidden"
-                priority
-              />
-              <Image
-                src="/images/logo/dark-logo.png"
-                alt="Chand Mobile Expert"
-                width={210}
-                height={70}
-                className="w-full h-auto object-contain hidden dark:block"
-                priority
-              />
-            </div>
+            <Logo className="h-11 w-11 sm:h-14 sm:w-14" size={112} priority />
           </Link>
 
           <Link
             href="/shop"
-            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-accent dark:hover:bg-[#bbf055] dark:text-slate-950 transition-colors shadow-xs w-full min-[480px]:w-auto justify-center"
+            className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-white hover:bg-slate-800 dark:bg-accent dark:hover:bg-brand-400 dark:text-[#0A0A0A] transition-colors shadow-xs w-full min-[480px]:w-auto justify-center"
           >
             <Store className="w-3.5 h-3.5" />
             <span>Browse Shop</span>

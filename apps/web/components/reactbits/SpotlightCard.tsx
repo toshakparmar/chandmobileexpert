@@ -39,7 +39,7 @@ export function SpotlightCard({
   children,
   className = "",
   style,
-  spotlightColor = "#a8d946",
+  spotlightColor = "#FCC50C",
   intensity = 0.08,
   spotlightSize = 300,
   borderGlow = 0.35,

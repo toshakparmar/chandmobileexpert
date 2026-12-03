@@ -32,7 +32,7 @@ export function createApiClient(config: ClientConfig = {}): AxiosInstance {
   const baseURL =
     config.baseURL ||
     process.env.NEXT_PUBLIC_API_URL ||
-    (typeof window !== "undefined" ? window.location.origin : "http://localhost:3000");
+    (typeof window !== "undefined" ? window.location.origin : "http://localhost:4000");
 
   const client = axios.create({
     baseURL,

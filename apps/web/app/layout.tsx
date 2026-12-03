@@ -1,12 +1,26 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { BusinessProvider } from "@/context/BusinessContext";
+
+export const viewport: Viewport = {
+  themeColor: "#FCC50C",
+};
 
 export const metadata: Metadata = {
   title: "Chand Mobile Expert | Smartphone Repair, Accessories & Pre-Owned Phones in Sambhal",
   description:
     "Professional smartphone repairs including screen replacement, battery replacement, charging port repair and motherboard micro-soldering in Sambhal, Uttar Pradesh. Fast service, quality parts and 1-Year warranty.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
   keywords: [
     "Chand Mobile Expert",
     "mobile repair Sambhal",
@@ -25,6 +39,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     siteName: "Chand Mobile Expert",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Chand Mobile Expert" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Chand Mobile Expert | Smartphone Repair, Accessories & Buy/Sell",
+    description:
+      "Expert smartphone repair lab with express turnarounds, 1-Year Store Warranty, certified pre-owned devices & premium accessories in Sambhal, UP.",
+    images: ["/og-image.png"],
   },
 };
 
@@ -60,7 +82,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-background text-foreground antialiased selection:bg-accent selection:text-black"
       >
         <NextTopLoader
-          color="#a8d946"
+          color="#FCC50C"
           initialPosition={0.08}
           crawlSpeed={200}
           height={3}
@@ -68,7 +90,7 @@ export default function RootLayout({
           showSpinner={false}
           easing="ease"
           speed={200}
-          shadow="0 0 10px #a8d946,0 0 5px #a8d946"
+          shadow="0 0 10px #FCC50C,0 0 5px #FCC50C"
         />
         <ThemeProvider defaultTheme="system">
           <BusinessProvider>

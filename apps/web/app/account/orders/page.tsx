@@ -183,8 +183,8 @@ export default function OrdersPage() {
           setOrders(combined);
           localStorage.setItem("cme_user_orders", JSON.stringify(combined));
         }
-      } catch (error) {
-        console.error("Failed to load user orders:", error);
+      } catch {
+        // Fall back cleanly to locally cached orders without flooding the console
       } finally {
         if (isSubscribed) {
           setIsLoading(false);
@@ -457,14 +457,9 @@ export default function OrdersPage() {
                 {/* Official Logo */}
                 <div className="shrink-0">
                   <img
-                    src="/images/logo/logo.png"
+                    src="/images/logo/cme-logo.png"
                     alt="Chand Mobile Expert"
-                    className="h-7 sm:h-8 w-auto dark:hidden"
-                  />
-                  <img
-                    src="/images/logo/dark-logo.png"
-                    alt="Chand Mobile Expert"
-                    className="h-7 sm:h-8 w-auto hidden dark:block"
+                    className="h-8 w-8 sm:h-9 sm:w-9 object-contain rounded-full"
                   />
                 </div>
                 <div className="h-4 w-px bg-zinc-300 dark:bg-white/20 hidden sm:block" />
@@ -495,7 +490,7 @@ export default function OrdersPage() {
             <div className="p-3.5 sm:p-7 space-y-4 sm:space-y-6 max-h-[82vh] overflow-y-auto modal-scrollbar">
               {/* Delivery Hero Card with ReactBits SpotlightCard */}
               <SpotlightCard
-                spotlightColor="#a8d946"
+                spotlightColor="#FCC50C"
                 intensity={0.12}
                 className="p-3.5 sm:p-5 rounded-2xl bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200/90 dark:border-white/10 space-y-3"
               >
@@ -786,14 +781,9 @@ export default function OrdersPage() {
               <div className="space-y-1">
                 <div className="flex items-center">
                   <img
-                    src="/images/logo/logo.png"
+                    src="/images/logo/cme-logo.png"
                     alt="Chand Mobile Expert"
-                    className="h-10 sm:h-16 w-auto object-contain dark:hidden light-logo"
-                  />
-                  <img
-                    src="/images/logo/dark-logo.png"
-                    alt="Chand Mobile Expert"
-                    className="h-10 sm:h-16 w-auto object-contain hidden dark:block dark-logo"
+                    className="h-12 w-12 sm:h-16 sm:w-16 object-contain rounded-full"
                   />
                 </div>
                 <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium tracking-wide">

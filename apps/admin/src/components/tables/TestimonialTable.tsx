@@ -63,7 +63,7 @@ export default function TestimonialTable() {
       const response = await api.get("/testimonials");
       setTestimonials(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
-      console.error("Failed to fetch testimonials", error);
+      console.warn("Testimonials fetch notice:", error);
       setTestimonials([]);
     } finally {
       setLoading(false);

@@ -64,7 +64,7 @@ export default function UserTable() {
       const response = await api.get("/users");
       setUsers(Array.isArray(response.data) ? response.data : []);
     } catch (err: any) {
-      console.error("Failed to fetch users", err);
+      console.warn("Users fetch notice:", err?.message || err);
       setError(err?.response?.data?.message || err?.message || "Failed to fetch users");
       setUsers([]);
     } finally {

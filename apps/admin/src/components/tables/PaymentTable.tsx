@@ -93,7 +93,7 @@ export default function PaymentTable() {
       const response = await api.get(url);
       setPayments(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
-      console.error("Failed to fetch payments", error);
+      console.warn("Payments fetch notice:", error);
     } finally {
       setLoading(false);
     }
@@ -247,7 +247,7 @@ export default function PaymentTable() {
             }}
             className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               statusFilter === st
-                ? "bg-brand-500 text-white shadow-sm font-bold"
+                ? "bg-brand-500 text-[#0A0A0A] shadow-sm font-bold"
                 : "bg-gray-100 text-gray-700 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700"
             }`}
           >
@@ -263,7 +263,7 @@ export default function PaymentTable() {
 
       {/* Verification Notice */}
       <div className="p-3.5 rounded-xl bg-brand-50 dark:bg-brand-950/20 border border-brand-200 dark:border-brand-900/40 flex items-center gap-2.5 text-xs text-gray-900 dark:text-gray-200">
-        <ShieldCheck className="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0" />
+        <ShieldCheck className="w-4 h-4 text-brand-800 dark:text-brand-400 shrink-0" />
         <span>
           <strong>Zero Payment Gateway Fee:</strong> Customer payments go directly to the shop UPI VPA. Cross-verify the customer&apos;s 12-digit UTR with your mobile banking app / SMS before clicking <strong>Verify</strong>.
         </span>

@@ -1,8 +1,8 @@
 "use client";
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/common/Logo";
 import { useSidebar } from "../context/SidebarContext";
 import {
   BoxCubeIcon,
@@ -134,7 +134,7 @@ const AppSidebar: React.FC = () => {
                 <ChevronDownIcon
                   className={`ml-auto w-5 h-5 transition-transform duration-200  ${openSubmenu?.type === menuType &&
                     openSubmenu?.index === index
-                    ? "rotate-180 text-brand-500"
+                    ? "rotate-180 text-brand-800 dark:text-brand-400"
                     : ""
                     }`}
                 />
@@ -302,44 +302,9 @@ const AppSidebar: React.FC = () => {
       >
         <Link href="/" suppressHydrationWarning>
           {isExpanded || isHovered || isMobileOpen ? (
-            <>
-              <Image
-                className="dark:hidden"
-                src="/images/logo/logo.png"
-                alt="Logo"
-                width={200}
-                height={60}
-                priority
-                loading="eager"
-                style={{ width: "auto", height: "auto" }}
-                suppressHydrationWarning
-                unoptimized
-              />
-              <Image
-                className="hidden dark:block"
-                src="/images/logo/dark-logo.png"
-                alt="Logo"
-                width={200}
-                height={60}
-                priority
-                loading="eager"
-                style={{ width: "auto", height: "auto" }}
-                suppressHydrationWarning
-                unoptimized
-              />
-            </>
+            <Logo className="h-14 w-14 dark:ring-2 dark:ring-brand-500/50 dark:shadow-[0_0_12px_rgba(252,197,12,0.2)]" size={112} priority />
           ) : (
-            <Image
-              src="/images/logo/logo.png"
-              alt="Logo"
-              width={32}
-              height={32}
-              priority
-              loading="eager"
-              style={{ width: "auto", height: "auto" }}
-              suppressHydrationWarning
-              unoptimized
-            />
+            <Logo className="h-8 w-8 dark:ring-1 dark:ring-brand-500/50" size={64} priority />
           )}
         </Link>
       </div>

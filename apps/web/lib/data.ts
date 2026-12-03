@@ -325,35 +325,35 @@ export const showcaseItems = [
 
 export const teamMembers = [
   {
-    name: "Founder",
+    name: "Mohammad Aamir",
     role: "Founder",
     expertise: "Master Technician",
     bio: "With over 15 years of experience, founded the company to bring quality repairs to our customers.",
     image: "/team/founder.jpg"
   },
   {
-    name: "CEO",
+    name: "Mohammad Azhar",
     role: "CEO",
     expertise: "Business Strategy",
     bio: "Driving the vision and expansion of Chand Mobile Expert to reach new heights.",
     image: "/team/ceo.jpg"
   },
   {
-    name: "Operation Director",
+    name: "Fehed",
     role: "Operation Director",
     expertise: "Workflow Management",
     bio: "Ensures every device goes through our rigorous quality checks swiftly and securely.",
     image: "/team/operations.jpg"
   },
   {
-    name: "Technician",
+    name: "Mohammad Shahnawaz",
     role: "Senior Technician",
     expertise: "Motherboard Repairs",
     bio: "Specializes in complex micro-soldering and intricate board-level diagnostics.",
     image: "/team/technician1.jpg"
   },
   {
-    name: "Technician",
+    name: "Kareem",
     role: "Technician",
     expertise: "Screen & Battery",
     bio: "Expert at rapid, flawless screen and battery replacements for all flagship devices.",

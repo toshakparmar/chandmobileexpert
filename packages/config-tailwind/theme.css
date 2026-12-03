@@ -2,20 +2,21 @@
   --font-sans: var(--font-geist-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, monospace);
 
-  /* Primary Brand Palette (Executive Dark Emerald Green) */
-  --color-primary-50: #ecfdf5;
-  --color-primary-100: #d1fae5;
-  --color-primary-200: #a7f3d0;
-  --color-primary-300: #6ee7b7;
-  --color-primary-400: #10b981;
-  --color-primary: #047857;
-  --color-primary-600: #065f46;
-  --color-primary-700: #064e3b;
-  --color-primary-800: #022c22;
-  --color-primary-900: #011f18;
-  --color-primary-950: #011410;
+  /* Primary Brand Palette (Chand Mobile Expert Yellow - sampled #FCC50C) */
+  --color-primary-50: #FFF9E0;
+  --color-primary-100: #FFF0B3;
+  --color-primary-200: #FFE680;
+  --color-primary-300: #FFD84D;
+  --color-primary-400: #FFCE2B;
+  --color-primary: #FCC50C;
+  --color-primary-600: #E0A800;
+  --color-primary-700: #B58400;
+  --color-primary-800: #8A6100;
+  --color-primary-900: #5C4000;
+  --color-primary-950: #3A2800;
 
-  --color-accent: #047857;
+  --color-accent: #FCC50C;
+  --color-on-brand: #0A0A0A;
 
   /* Surfaces */
   --color-bg: var(--color-bg);
@@ -27,7 +28,7 @@
   --color-fg: var(--color-fg);
   --color-fg-muted: var(--color-fg-muted);
   --color-fg-subtle: var(--color-fg-subtle);
-  --color-fg-on-primary: #ffffff;
+  --color-fg-on-primary: #0A0A0A;
 
   /* Borders & Rings */
   --color-border: var(--color-border);
@@ -45,10 +46,10 @@
   --color-info-subtle: var(--color-info-subtle);
 
   /* Chart Series */
-  --color-chart-1: #047857;
-  --color-chart-2: #12b76a;
-  --color-chart-3: #0ba5ec;
-  --color-chart-4: #f79009;
+  --color-chart-1: #FCC50C;
+  --color-chart-2: #0ba5ec;
+  --color-chart-3: #12b76a;
+  --color-chart-4: #fb6514;
   --color-chart-5: #9e77ed;
   --color-chart-6: #f04438;
 }
@@ -66,10 +67,10 @@
 
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
-  --color-ring: #047857;
+  --color-ring: #0A0A0A;
 
   --color-success-subtle: #ecfdf3;
-  --color-warning-subtle: #fffaeb;
+  --color-warning-subtle: #fff6ed;
   --color-danger-subtle: #fef3f2;
   --color-info-subtle: #f0f9ff;
 }
@@ -87,7 +88,7 @@
 
   --color-border: #27272a;
   --color-border-strong: #3f3f46;
-  --color-ring: #10b981;
+  --color-ring: #FCC50C;
 
   --color-success-subtle: rgba(18, 183, 106, 0.15);
   --color-warning-subtle: rgba(247, 144, 9, 0.15);

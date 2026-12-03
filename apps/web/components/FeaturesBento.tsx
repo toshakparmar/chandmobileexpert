@@ -23,7 +23,7 @@ export function FeaturesBento() {
 
           {/* Card 1 - Express Hardware & Screen Repair (Light Background) */}
           <SpotlightCard
-            spotlightColor="#a8d946"
+            spotlightColor="#FCC50C"
             intensity={0.08}
             spotlightSize={320}
             borderGlow={0.3}
@@ -37,7 +37,7 @@ export function FeaturesBento() {
               </div>
               <h3 className="text-2xl md:text-4xl font-bold md:font-semibold text-card-primary-foreground leading-tight mb-3">
                 Express Hardware &{" "}
-                <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8} className="font-bold">
+                <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8} className="font-bold">
                   Screen Repair
                 </GradientText>
               </h3>
@@ -85,7 +85,7 @@ export function FeaturesBento() {
 
           {/* Card 2 - 20-Point Multi-Audit (Dark Background) */}
           <SpotlightCard
-            spotlightColor="#a8d946"
+            spotlightColor="#FCC50C"
             intensity={0.1}
             spotlightSize={280}
             borderGlow={0.4}
@@ -149,7 +149,7 @@ export function FeaturesBento() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* Card 3 - Trusted By Customers */}
             <SpotlightCard
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.1}
               spotlightSize={240}
               borderGlow={0.4}
@@ -205,7 +205,7 @@ export function FeaturesBento() {
 
             {/* Card 4 - Certified Lab Standards */}
             <SpotlightCard
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.08}
               spotlightSize={240}
               borderGlow={0.3}

@@ -37,43 +37,43 @@ export default function AboutPage() {
     const fetchTeam = async () => {
       let rawData: any[] = [];
 
-      // 1. Try axios api instance (defaults to http://localhost:3000)
+      // 1. Try Next.js server proxy /api/teams
       try {
-        const response = await api.get("/teams");
-        if (response.data && Array.isArray(response.data) && response.data.length > 0) {
-          rawData = response.data;
+        const res = await fetch("/api/teams");
+        if (res.ok) {
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            rawData = json;
+          }
         }
-      } catch (err) {
-        console.warn("api.get('/teams') failed, trying proxy /api/teams:", err);
+      } catch {
+        // ignore
       }
 
-      // 2. Try Next.js server proxy /api/teams
+      // 2. Try axios api instance
       if (!rawData || rawData.length === 0) {
         try {
-          const res = await fetch("/api/teams");
+          const response = await api.get("/teams");
+          if (response.data && Array.isArray(response.data) && response.data.length > 0) {
+            rawData = response.data;
+          }
+        } catch {
+          // ignore
+        }
+      }
+
+      // 3. Try direct fetch to port 4000
+      if (!rawData || rawData.length === 0) {
+        try {
+          const res = await fetch("http://localhost:4000/teams");
           if (res.ok) {
             const json = await res.json();
             if (Array.isArray(json) && json.length > 0) {
               rawData = json;
             }
           }
-        } catch (err) {
-          console.warn("/api/teams proxy failed, trying direct backend port 3000:", err);
-        }
-      }
-
-      // 3. Try direct fetch to port 3000
-      if (!rawData || rawData.length === 0) {
-        try {
-          const res = await fetch("http://localhost:3000/teams");
-          if (res.ok) {
-            const json = await res.json();
-            if (Array.isArray(json) && json.length > 0) {
-              rawData = json;
-            }
-          }
-        } catch (err) {
-          console.warn("direct port 3000 failed:", err);
+        } catch {
+          // ignore
         }
       }
 
@@ -144,7 +144,7 @@ export default function AboutPage() {
         <div className="absolute inset-0 lg:inset-2.5 -z-10 rounded-bl-[2rem] rounded-br-[2rem] lg:rounded-bl-[2.5rem] lg:rounded-br-[2.5rem] overflow-hidden">
           <div
             className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: "url(/BG.jpg)" }}
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)" }}
           />
           <div className="absolute inset-0 bg-black/65 backdrop-blur-[2px]" />
         </div>
@@ -162,7 +162,7 @@ export default function AboutPage() {
             </div>
             <h1 className="text-3xl min-[380px]:text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-6 drop-shadow-sm">
               About{" "}
-              <GradientText colors={["#a8d946", "#5eead4", "#facc15", "#a8d946"]} animationSpeed={7}>
+              <GradientText colors={["#FCC50C", "#FFCE2B", "#E0A800", "#FCC50C"]} animationSpeed={7}>
                 Chand Mobile
               </GradientText>
             </h1>
@@ -198,18 +198,18 @@ export default function AboutPage() {
       {/* ── Why Choose Us Section with SpotlightCard ── */}
       <section className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-24 sm:mb-32">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-            <Zap className="w-3.5 h-3.5 text-accent" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/15 border border-accent/30 mb-4">
+            <Zap className="w-3.5 h-3.5 text-accent-text" />
             <DecryptedText
               text="Unmatched Precision Care"
               speed={28}
-              className="text-xs font-bold text-accent uppercase tracking-wider"
-              encryptedClassName="text-accent/60 font-mono"
+              className="text-xs font-bold text-accent-text uppercase tracking-wider"
+              encryptedClassName="text-accent-text/60 font-mono"
             />
           </div>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4">
             The Master Care{" "}
-            <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+            <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
               Difference
             </GradientText>
           </h2>
@@ -222,7 +222,7 @@ export default function AboutPage() {
           {whyUs.map((feature, idx) => (
             <SpotlightCard
               key={idx}
-              spotlightColor="#a8d946"
+              spotlightColor="#FCC50C"
               intensity={0.08}
               spotlightSize={280}
               borderGlow={0.35}
@@ -259,7 +259,7 @@ export default function AboutPage() {
             </div>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
               State-of-the-Art{" "}
-              <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+              <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
                 Repair Laboratory
               </GradientText>
             </h2>
@@ -293,7 +293,7 @@ export default function AboutPage() {
             ].map((item, idx) => (
               <SpotlightCard
                 key={idx}
-                spotlightColor="#a8d946"
+                spotlightColor="#FCC50C"
                 intensity={0.1}
                 spotlightSize={240}
                 borderGlow={0.4}
@@ -316,10 +316,10 @@ export default function AboutPage() {
 
       {/* ── CTA Banner with StarBorder & Magnet ── */}
       <section className="relative w-full max-w-5xl mx-auto px-4 sm:px-0">
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-black/10 bg-black">
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-black">
           <div
-            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-40 blur-sm scale-110"
-            style={{ backgroundImage: "url(/BG.jpg)", backgroundSize: "cover" }}
+            className="absolute inset-0 bg-center bg-no-repeat brightness-50 opacity-45 blur-sm scale-110"
+            style={{ backgroundImage: "url(/images/bg-yellow.jpg)", backgroundSize: "cover" }}
             aria-hidden="true"
           />
           <div className="relative z-10 flex flex-col items-center text-center px-6 py-12 sm:px-12 sm:py-20">

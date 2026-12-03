@@ -68,7 +68,7 @@ export default function TeamTable() {
       const response = await api.get("/teams");
       setMembers(Array.isArray(response.data) ? response.data : []);
     } catch (error) {
-      console.error("Failed to fetch team members", error);
+      console.warn("Team members fetch notice:", error);
       setMembers([]);
     } finally {
       setLoading(false);

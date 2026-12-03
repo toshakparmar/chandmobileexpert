@@ -20,7 +20,11 @@ export default function Ecommerce() {
       const response = await api.get('/analytics');
       setData(response.data);
     } catch (err: any) {
-      console.error("Failed to fetch analytics:", err);
+      if (err?.code === "ERR_NETWORK" || err?.message === "Network Error") {
+        console.warn("[Admin API] Backend server connection warning:", err.message);
+      } else {
+        console.warn("Failed to fetch analytics:", err?.message || err);
+      }
       setError(err?.response?.data?.message || err?.message || "Failed to load analytics data.");
     } finally {
       setLoading(false);
@@ -54,7 +58,7 @@ export default function Ecommerce() {
         <p className="mt-1 text-sm text-red-600 dark:text-red-300">{error || "Could not retrieve live store metrics."}</p>
         <button
           onClick={fetchAnalytics}
-          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-medium text-white hover:bg-brand-600 transition shadow-sm"
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-bold text-[#0A0A0A] hover:bg-brand-400 transition shadow-sm"
         >
           Try Again
         </button>
@@ -64,20 +68,35 @@ export default function Ecommerce() {
 
   return (
     <div className="space-y-6">
+      {data?.isOfflineFallback && (
+        <div className="flex items-center justify-between rounded-2xl bg-amber-500/10 border border-amber-500/20 px-5 py-3 text-xs font-medium text-amber-800 dark:text-amber-300">
+          <div className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+            <span>Backend server (port 4000) is connecting or offline. Displaying cached baseline metrics.</span>
+          </div>
+          <button
+            onClick={fetchAnalytics}
+            className="ml-3 font-semibold underline hover:text-amber-900 dark:hover:text-amber-100"
+          >
+            Retry Connection
+          </button>
+        </div>
+      )}
+
       {/* Welcome & Quick Action Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-green-900 p-6 text-white shadow-sm">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-gray-200 bg-gradient-to-r from-brand-50 via-white to-white p-6 text-gray-900 shadow-sm dark:border-gray-800 dark:bg-gradient-to-r dark:from-brand-500/10 dark:via-white/[0.03] dark:to-white/[0.03] dark:text-white">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-semibold uppercase tracking-wider text-emerald-200">
+            <span className="flex h-2.5 w-2.5 rounded-full bg-brand-500 animate-pulse" />
+            <span className="text-xs font-semibold uppercase tracking-wider text-brand-800 dark:text-brand-400">
               Live Store Operations • Sambhal, UP
             </span>
           </div>
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-white">
+          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">
             Chand Mobile Expert
           </h1>
-          <p className="text-xs text-emerald-100/80 mt-0.5">
-            Phone Repairs, Certified Refurbished Devices & Accessories Management
+          <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">
+            Phone Repairs, Certified Refurbished Devices &amp; Accessories Management
           </p>
         </div>
 
@@ -85,24 +104,24 @@ export default function Ecommerce() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href="/products"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition border border-white/10"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-gray-800 dark:text-white transition border border-gray-200 dark:border-white/10"
           >
             <span>+ Add Product</span>
           </Link>
           <Link
             href="/payments"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 hover:bg-brand-400 px-3.5 py-2 text-xs font-bold text-[#0A0A0A] shadow-sm transition"
           >
             <span>Verify UPI</span>
             {data.pendingUpiPayments > 0 && (
-              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-emerald-900">
+              <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#0A0A0A] px-1 text-[10px] font-bold text-brand-400">
                 {data.pendingUpiPayments}
               </span>
             )}
           </Link>
           <Link
             href="/repair-queries"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-white/10 hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur transition border border-white/10"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gray-100 hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/20 px-3.5 py-2 text-xs font-semibold text-gray-800 dark:text-white transition border border-gray-200 dark:border-white/10"
           >
             <span>Repair Inbox</span>
             {data.pendingRepairs > 0 && (

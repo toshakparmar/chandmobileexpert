@@ -184,10 +184,10 @@ export function FeaturedProducts() {
         }
       }
 
-      // 3. Try direct fetch to backend port 3000
+      // 3. Try direct fetch to backend port
       if (!rawData || rawData.length === 0) {
         try {
-          const res = await fetch("http://localhost:3000/products");
+          const res = await fetch("http://localhost:4000/products");
           if (res.ok) {
             const json = await res.json();
             if (Array.isArray(json) && json.length > 0) {
@@ -266,17 +266,17 @@ export function FeaturedProducts() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 mb-4">
-              <Sparkles className="w-3.5 h-3.5 text-accent" />
+              <Sparkles className="w-3.5 h-3.5 text-accent-text" />
               <DecryptedText
                 text="Lab Verified OEM Accessories"
                 speed={28}
-                className="text-xs font-bold text-accent uppercase tracking-wider"
-                encryptedClassName="text-accent/60 font-mono"
+                className="text-xs font-bold text-accent-text uppercase tracking-wider"
+                encryptedClassName="text-accent-text/60 font-mono"
               />
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               Featured{" "}
-              <GradientText colors={["#a8d946", "#5eead4", "#a8d946"]} animationSpeed={8}>
+              <GradientText colors={["#FCC50C", "#FFCE2B", "#FCC50C"]} animationSpeed={8}>
                 Products
               </GradientText>
             </h2>
@@ -357,16 +357,16 @@ export function FeaturedProducts() {
                   key={product.id}
                   maxTilt={6}
                   scale={1.015}
-                  glareColor="#a8d946"
+                  glareColor="#FCC50C"
                   glareMaxOpacity={0.08}
                   className="h-full"
                 >
-                  <div className="group relative flex flex-col bg-card rounded-2xl p-3 sm:p-4 border border-border/80 hover:border-accent/40 hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden h-full">
+                  <div className="group relative flex flex-col bg-card rounded-2xl p-3 sm:p-4 border border-border hover:border-accent/50 hover:shadow-md transition-all duration-200 overflow-hidden h-full">
                     
                     {/* Badges Overlay (Discount, Top Rated, Sold Out) */}
                     <div className="absolute top-2 left-2 sm:top-3 sm:left-3 z-10 flex flex-col gap-1 items-start">
                       {discountPercent && discountPercent >= 10 && (
-                        <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-accent text-black font-extrabold text-[9px] sm:text-[10px] tracking-wider shadow-xs">
+                        <span className="px-1.5 sm:px-2 py-0.5 rounded-md bg-accent text-accent-foreground font-extrabold text-[9px] sm:text-[10px] tracking-wider shadow-xs">
                           {discountPercent}% OFF
                         </span>
                       )}
@@ -401,15 +401,15 @@ export function FeaturedProducts() {
                       />
                     </button>
 
-                    {/* Product Image Box (Clean high-contrast background with smooth hover zoom) */}
+                    {/* Product Image on Neutral Surface (matching /shop light & dark mode) */}
                     <Link
                       href={`/shop/${product.slug}`}
-                      className="relative block mb-3 overflow-hidden rounded-xl bg-white aspect-square flex items-center justify-center p-3"
+                      className="relative block mb-3 overflow-hidden rounded-xl bg-surface aspect-square flex items-center justify-center p-3"
                     >
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+                        className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                         loading="lazy"
                       />
                     </Link>
@@ -417,14 +417,13 @@ export function FeaturedProducts() {
                     {/* Product Information */}
                     <div className="flex flex-col flex-1">
                       {/* Brand & Category */}
-                      <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mb-1">
-                        <span className="font-semibold text-accent">{product.brand}</span>
-                        <span>•</span>
-                        <span className="truncate">{product.category}</span>
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground mb-1">
+                        <span className="font-semibold text-foreground/80 uppercase tracking-wider text-[10px]">{product.brand}</span>
+                        <span className="truncate max-w-[110px]">{product.category}</span>
                       </div>
 
                       {/* Product Title */}
-                      <Link href={`/shop/${product.slug}`} className="hover:text-accent transition-colors">
+                      <Link href={`/shop/${product.slug}`} className="hover:underline">
                         <h3 className="text-xs sm:text-sm font-semibold text-foreground mb-2 line-clamp-2 leading-snug">
                           {product.name}
                         </h3>
@@ -465,7 +464,7 @@ export function FeaturedProducts() {
                             const cartItem = cartItems.find((item) => item.id === product.id);
                             if (cartItem && mounted) {
                               return (
-                                <div className="flex items-center justify-between bg-accent/15 border border-accent/30 rounded-xl p-1 h-full w-full">
+                                <div className="flex items-center justify-between bg-surface border border-border rounded-xl p-1 h-full w-full">
                                   <button
                                     onClick={(e) => {
                                       e.preventDefault();
@@ -505,7 +504,7 @@ export function FeaturedProducts() {
                                     category: product.category,
                                   });
                                 }}
-                                className="flex items-center justify-center gap-1.5 w-full h-full rounded-xl bg-foreground text-background text-xs font-semibold hover:bg-accent hover:text-black transition-all shadow-xs active:scale-[0.98]"
+                                className="flex items-center justify-center gap-1.5 w-full h-full rounded-xl bg-accent text-accent-foreground text-xs font-bold hover:opacity-90 transition-all shadow-xs active:scale-[0.98] cursor-pointer"
                               >
                                 <ShoppingCart className="w-3.5 h-3.5" />
                                 <span>Add to Cart</span>
@@ -526,7 +525,7 @@ export function FeaturedProducts() {
         {/* Bottom Guarantee Banner */}
         <div className="mt-12 sm:mt-14 text-center">
           <p className="text-xs sm:text-sm text-foreground/60">
-            All accessories backed by a <span className="font-semibold text-accent">100% Genuine Compatibility</span> Guarantee & 1-Year Certified Store Warranty.
+            All accessories backed by a <span className="font-semibold text-accent-text">100% Genuine Compatibility</span> Guarantee & 1-Year Certified Store Warranty.
           </p>
         </div>
       </div>

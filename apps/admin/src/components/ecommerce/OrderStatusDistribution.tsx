@@ -31,7 +31,7 @@ export default function OrderStatusDistribution({ distribution }: OrderStatusDis
 
   const options: ApexOptions = {
     labels,
-    colors: ["#047857", "#0ea5e9", "#f59e0b", "#fb923c", "#ef4444"],
+    colors: ["#FCC50C", "#0ba5ec", "#8b5cf6", "#fb6514", "#ef4444"],
     chart: {
       fontFamily: "Outfit, sans-serif",
       type: "donut",
@@ -49,7 +49,7 @@ export default function OrderStatusDistribution({ distribution }: OrderStatusDis
               formatter: () => `${deliveredRate}%`,
               fontSize: "14px",
               fontWeight: 600,
-              color: "#047857",
+              color: "#8A6100",
             },
             value: {
               fontSize: "24px",
@@ -92,7 +92,7 @@ export default function OrderStatusDistribution({ distribution }: OrderStatusDis
           </div>
           <Link
             href="/orders"
-            className="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400"
+            className="text-xs font-semibold text-brand-800 hover:text-[#0A0A0A] dark:text-brand-400"
           >
             Manage &rarr;
           </Link>
@@ -110,7 +110,7 @@ export default function OrderStatusDistribution({ distribution }: OrderStatusDis
 
       <div className="mt-4 grid grid-cols-2 gap-2 border-t border-gray-100 pt-4 dark:border-gray-800 text-xs">
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-700" />
+          <span className="h-2.5 w-2.5 rounded-full bg-brand-500" />
           <span className="text-gray-600 dark:text-gray-400">Delivered:</span>
           <span className="font-semibold text-gray-900 dark:text-white">{delivered}</span>
         </div>
@@ -120,12 +120,12 @@ export default function OrderStatusDistribution({ distribution }: OrderStatusDis
           <span className="font-semibold text-gray-900 dark:text-white">{processing + shipped}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-violet-500" />
           <span className="text-gray-600 dark:text-gray-400">Confirmed:</span>
           <span className="font-semibold text-gray-900 dark:text-white">{confirmed}</span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-orange-500" />
           <span className="text-gray-600 dark:text-gray-400">Pending:</span>
           <span className="font-semibold text-gray-900 dark:text-white">{pending}</span>
         </div>

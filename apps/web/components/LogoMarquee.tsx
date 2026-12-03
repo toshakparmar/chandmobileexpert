@@ -170,7 +170,11 @@ const BRANDS: BrandItem[] = [
   },
 ];
 
-export function LogoMarquee() {
+export function LogoMarquee({ onDark = false }: { onDark?: boolean }) {
+  const textColorClass = onDark
+    ? "text-white/80 hover:text-white"
+    : "text-foreground/75 hover:text-foreground";
+
   return (
     <div className="pt-2 pb-10 w-full overflow-hidden [overflow-y:clip]">
       <div className="flex justify-center px-4 sm:px-6">
@@ -186,7 +190,7 @@ export function LogoMarquee() {
                   key={`brand-1-${idx}`}
                   className="flex-none mr-20 md:mr-28 flex items-center h-full"
                 >
-                  <div className="text-foreground/75 hover:text-foreground transition-all duration-300 transform hover:scale-105 cursor-pointer flex items-center">
+                  <div className={`${textColorClass} transition-all duration-300 transform hover:scale-105 cursor-pointer flex items-center`}>
                     {brand.render()}
                   </div>
                 </li>
@@ -200,7 +204,7 @@ export function LogoMarquee() {
                   key={`brand-2-${idx}`}
                   className="flex-none mr-20 md:mr-28 flex items-center h-full"
                 >
-                  <div className="text-foreground/75 hover:text-foreground transition-all duration-300 transform hover:scale-105 cursor-pointer flex items-center">
+                  <div className={`${textColorClass} transition-all duration-300 transform hover:scale-105 cursor-pointer flex items-center`}>
                     {brand.render()}
                   </div>
                 </li>

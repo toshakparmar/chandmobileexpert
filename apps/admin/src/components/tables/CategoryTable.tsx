@@ -57,10 +57,14 @@ export default function CategoryTable() {
       const response = await api.get("/categories");
       setCategories(Array.isArray(response.data) ? response.data : []);
     } catch (err: any) {
-      console.error("Failed to fetch categories", err);
+      if (err?.code === "ERR_NETWORK" || err?.message === "Network Error") {
+        console.warn("[CategoryTable] Network warning:", err.message);
+      } else {
+        console.warn("Failed to fetch categories", err?.message || err);
+      }
       const msg =
-        err?.message === "Network Error"
-          ? "Unable to reach backend API at " + (process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000") + ". Ensure the NestJS server is running."
+        err?.message === "Network Error" || err?.code === "ERR_NETWORK"
+          ? "Unable to reach backend API at " + (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000") + ". Ensure the NestJS server is running."
           : (err?.response?.data?.message || err?.message || "Failed to fetch categories");
       setError(msg);
       setCategories([]);

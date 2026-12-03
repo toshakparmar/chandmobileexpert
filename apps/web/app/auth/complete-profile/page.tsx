@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import { useAuthStore } from "@/store/authStore";
 import { ArrowLeft, User, Mail, Phone, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { api } from "@/lib/api";
@@ -134,22 +134,7 @@ export default function CompleteProfilePage() {
         <div className="bg-card dark:bg-[#0f1117] rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-[0_4px_24px_rgba(0,0,0,0.06)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.5)] border border-border/80 dark:border-white/[0.08]">
           <div className="flex flex-col items-center text-center mb-6">
             <Link href="/" className="inline-block mb-3 transition-opacity hover:opacity-90">
-              <Image
-                src="/images/logo/logo.png"
-                alt="Chand Mobile Expert"
-                width={200}
-                height={50}
-                className="h-8 w-auto object-contain dark:hidden"
-                priority
-              />
-              <Image
-                src="/images/logo/dark-logo.png"
-                alt="Chand Mobile Expert"
-                width={200}
-                height={50}
-                className="h-8 w-auto object-contain hidden dark:block"
-                priority
-              />
+              <Logo className="h-12 w-12" size={96} priority />
             </Link>
 
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">

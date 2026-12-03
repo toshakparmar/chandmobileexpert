@@ -11,10 +11,10 @@ export const businessConfig = {
   address: "Main Market, Sarai Tarin",
   city: "Sambhal",
   state: "Uttar Pradesh",
-  zip: "244303",
+  zip: "244302",
   country: "IN",
-  latitude: 28.548185,
-  longitude: 78.561416,
+  latitude: 28.548180,
+  longitude: 78.563987,
   rating: "4.9",
   reviewCount: "612+",
   devicesRepaired: "10,000+",
@@ -31,8 +31,9 @@ export const businessConfig = {
     facebook: "https://facebook.com",
     twitter: "https://x.com",
   },
+  mapUrl: "https://maps.app.goo.gl/RuoEW7XNFULpRFvd6?g_st=awb",
   mapEmbedUrl:
-    "https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3504.7183260698603!2d78.5614159754977!3d28.548184975710857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDMyJzUzLjUiTiA3OMKwMzMnNTAuNCJF!5e0!3m2!1sen!2sin!4v1792393084790!5m2!1sen!2sin",
+    "https://maps.google.com/maps?q=28.548180,78.563987&z=17&output=embed",
 } as const;
 
 export function waLink(message: string = "Hello Chand Mobile Expert, I would like to enquire about mobile repair.") {

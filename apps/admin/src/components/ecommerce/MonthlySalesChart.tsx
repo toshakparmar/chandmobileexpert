@@ -31,7 +31,7 @@ export default function MonthlySalesChart({ data }: MonthlySalesChartProps) {
   const totalPeriodRevenue = revenueData.reduce((acc, curr) => acc + curr, 0);
 
   const options: ApexOptions = {
-    colors: ["#047857", "#10b981"],
+    colors: ["#FCC50C", "#0ba5ec"],
     chart: {
       fontFamily: "Outfit, sans-serif",
       type: "bar",
@@ -156,7 +156,7 @@ export default function MonthlySalesChart({ data }: MonthlySalesChartProps) {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center rounded-lg bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-brand-950/60 dark:text-brand-300">
+          <span className="inline-flex items-center rounded-lg bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-800 dark:bg-brand-950/60 dark:text-brand-300">
             6-Month Volume: ₹{totalPeriodRevenue.toLocaleString("en-IN")}
           </span>
         </div>
