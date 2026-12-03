@@ -123,7 +123,7 @@ function RegisterForm() {
   };
 
   return (
-    <div className="w-full min-h-screen py-10 sm:py-16 overflow-y-auto flex items-center justify-center px-4 sm:px-6 relative bg-background select-none">
+    <div className="w-full min-h-screen py-8 sm:py-10 lg:py-4 lg:h-screen lg:overflow-hidden overflow-y-auto flex items-center justify-center px-4 sm:px-6 relative bg-background select-none">
       {/* Top-Left Floating Back to Home Button */}
       <div className="absolute top-4 left-4 sm:top-6 sm:left-8 z-20">
         <Link
@@ -138,40 +138,40 @@ function RegisterForm() {
       {/* Subtle ambient lighting */}
       <div className="hidden dark:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-accent/[0.05] rounded-full blur-[140px] pointer-events-none" />
 
-      {/* ── Main Dual-Column Card (Equal 50% / 50% Split) ── */}
-      <div className="w-full max-w-5xl lg:max-w-[980px] min-h-[640px] h-auto lg:h-[640px] bg-card dark:bg-[#0f1117] rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] border border-border/80 dark:border-white/[0.09] overflow-hidden flex flex-col lg:flex-row relative z-10 my-auto">
-        {/* ── LEFT COLUMN (50%): Big Logo + Subtle Tagline (Yellow BG Image) ── */}
-        <div className="w-full lg:w-1/2 min-h-[220px] lg:h-full p-6 sm:p-8 lg:p-12 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-border/70 dark:border-white/[0.08] relative overflow-hidden shrink-0">
+      {/* ── Main Dual-Column Card (Same dimensions as Sign In: 50% / 50% Split, no scrollbar) ── */}
+      <div className="w-full max-w-5xl lg:max-w-[980px] min-h-[570px] h-auto lg:h-[570px] bg-card dark:bg-[#0f1117] rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] border border-border/80 dark:border-white/[0.09] overflow-hidden flex flex-col lg:flex-row relative z-10 my-auto">
+        {/* ── LEFT COLUMN (50%): Big Logo + Subtle Tagline (Hero Theme) ── */}
+        <div className="w-full lg:w-1/2 min-h-[220px] p-6 sm:p-8 lg:p-12 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-border/70 dark:border-white/[0.08] relative overflow-hidden shrink-0">
           <div
-            className="absolute inset-0 bg-cover bg-center scale-105 pointer-events-none transition-all duration-300 brightness-100 dark:brightness-[0.55] contrast-[1.05]"
+            className="absolute inset-0 bg-cover bg-center scale-105 pointer-events-none"
             style={{ backgroundImage: "url(/images/bg-yellow.jpg)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/60 to-white/80 dark:hidden backdrop-blur-[1px] pointer-events-none" />
-          <div className="absolute inset-0 hidden dark:block bg-gradient-to-b from-[#0f1117]/80 via-[#0f1117]/65 to-[#0f1117]/85 backdrop-blur-[1px] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70 pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-brand-500/20 blur-[60px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center justify-center max-w-[280px]">
             <Link
               href="/"
               className="inline-block transition-transform duration-200 hover:scale-105 mb-5"
             >
-              <Logo className="h-24 w-24 sm:h-28 sm:w-28 drop-shadow-md" size={224} priority />
+              <Logo className="h-24 w-24 sm:h-28 sm:w-28 drop-shadow-md ring-2 ring-brand-500/50" size={224} priority />
             </Link>
 
             {/* Subtle Minimalist Line */}
             <div className="w-10 h-0.5 bg-accent/80 rounded-full mb-3 shadow-[0_0_8px_rgba(252,197,12,0.45)]" />
 
             {/* Tagline */}
-            <p className="text-xs sm:text-[13px] font-semibold text-foreground/90 leading-snug">
+            <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
               Certified Smartphone Repair &amp; Premium Accessories Lab
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1.5 font-medium tracking-wide">
+            <p className="text-[11px] text-white/75 mt-1.5 font-medium tracking-wide">
               Precision Diagnostics • Genuine Spares
             </p>
           </div>
         </div>
 
-        {/* ── RIGHT COLUMN (50%): Clean Registration Form Without Toggle Switcher ── */}
-        <div className="w-full lg:w-1/2 min-h-[440px] lg:h-full p-6 sm:p-9 lg:p-12 flex flex-col justify-between relative overflow-y-auto">
+        {/* ── RIGHT COLUMN (50%): Clean Registration Form Without Toggle Switcher or Scrollbar ── */}
+        <div className="w-full lg:w-1/2 p-5 sm:p-7 lg:px-10 lg:py-6 flex flex-col justify-between relative">
           {/* Header */}
           <div>
             <h1 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-foreground">
@@ -183,7 +183,7 @@ function RegisterForm() {
           </div>
 
           {/* Form Area */}
-          <div className="my-auto py-3 flex flex-col justify-center">
+          <div className="my-auto py-2 flex flex-col justify-center">
             {authError && (
               <div className="mb-3.5 p-3 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-xs font-semibold flex items-start gap-2 animate-in fade-in">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
@@ -196,7 +196,7 @@ function RegisterForm() {
               type="button"
               onClick={handleGoogleSignIn}
               disabled={isLoading}
-              className="group relative w-full h-11 rounded-xl border border-border/80 dark:border-white/[0.1] bg-card hover:bg-muted/40 dark:bg-white/[0.03] dark:hover:bg-white/[0.07] flex items-center justify-center gap-3 font-semibold text-foreground text-xs sm:text-sm transition-all duration-150 disabled:opacity-50 cursor-pointer shadow-xs hover:border-foreground/20 hover:shadow-sm"
+              className="group relative w-full h-10 rounded-xl border border-border/80 dark:border-white/[0.1] bg-card hover:bg-muted/40 dark:bg-white/[0.03] dark:hover:bg-white/[0.07] flex items-center justify-center gap-3 font-semibold text-foreground text-xs sm:text-sm transition-all duration-150 disabled:opacity-50 cursor-pointer shadow-xs hover:border-foreground/20 hover:shadow-sm"
             >
               {isLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin text-accent" />
@@ -228,7 +228,7 @@ function RegisterForm() {
             </button>
 
             {/* Divider */}
-            <div className="relative flex items-center justify-center my-3.5">
+            <div className="relative flex items-center justify-center my-2.5">
               <div className="absolute inset-0 flex items-center">
                 <div className="w-full border-t border-border/80 dark:border-white/[0.08]" />
               </div>
@@ -238,7 +238,7 @@ function RegisterForm() {
             </div>
 
             {/* Form */}
-            <form onSubmit={handleSubmit} className="space-y-3">
+            <form onSubmit={handleSubmit} className="space-y-2">
               <div>
                 <label className="block text-xs font-semibold text-foreground/90 mb-1 pl-0.5">
                   Full Name *
@@ -253,7 +253,7 @@ function RegisterForm() {
                     placeholder="Aman Verma"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
+                    className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
                   />
                 </div>
               </div>
@@ -273,7 +273,7 @@ function RegisterForm() {
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
+                    className="w-full pl-10 pr-3.5 py-2 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
                   />
                 </div>
               </div>
@@ -292,7 +292,7 @@ function RegisterForm() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
+                    className="w-full pl-10 pr-10 py-2 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
                   />
                   <button
                     type="button"
@@ -319,7 +319,7 @@ function RegisterForm() {
                     placeholder="••••••••"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
+                    className="w-full pl-10 pr-10 py-2 rounded-xl bg-foreground/[0.02] dark:bg-white/[0.03] border border-border/80 dark:border-white/[0.09] text-foreground text-xs sm:text-sm focus:outline-none focus:border-accent focus:ring-2 focus:ring-accent/20 transition-all placeholder:text-muted-foreground/60"
                   />
                   <button
                     type="button"
@@ -348,7 +348,7 @@ function RegisterForm() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="group w-full h-11 mt-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-accent dark:hover:bg-[#bbf055] dark:text-slate-950 font-bold text-sm shadow-md hover:shadow-lg hover:scale-[1.008] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:scale-100 cursor-pointer"
+                className="group w-full h-10 mt-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white dark:bg-accent dark:hover:bg-[#bbf055] dark:text-slate-950 font-bold text-sm shadow-md hover:shadow-lg hover:scale-[1.008] active:scale-[0.99] transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-50 disabled:scale-100 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -366,7 +366,7 @@ function RegisterForm() {
           </div>
 
           {/* Bottom */}
-          <div className="pt-2 text-center text-xs text-muted-foreground font-medium">
+          <div className="pt-1 text-center text-xs text-muted-foreground font-medium">
             Already have an account?{" "}
             <Link
               href={`/auth/login${redirectUrl !== "/shop" ? `?redirect=${encodeURIComponent(redirectUrl)}` : ""}`}

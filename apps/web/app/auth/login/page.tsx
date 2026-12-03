@@ -166,38 +166,38 @@ function LoginForm() {
 
       {/* ── Main Dual-Column Card (100% Dead-Center Horizontally & Vertically) ── */}
       <div className="w-full max-w-5xl lg:max-w-[980px] min-h-[570px] h-auto lg:h-[570px] bg-card dark:bg-[#0f1117] rounded-3xl shadow-[0_16px_50px_rgba(0,0,0,0.08)] dark:shadow-[0_24px_70px_rgba(0,0,0,0.65)] border border-border/80 dark:border-white/[0.09] overflow-hidden flex flex-col lg:flex-row relative z-10 my-auto">
-        {/* ── LEFT COLUMN (50%): Big Logo + Subtle Tagline (Yellow BG Image) ── */}
-        <div className="w-full lg:w-1/2 min-h-[200px] lg:h-full p-6 sm:p-8 lg:p-12 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-border/70 dark:border-white/[0.08] relative overflow-hidden shrink-0">
+        {/* ── LEFT COLUMN (50%): Big Logo + Subtle Tagline (Hero Theme) ── */}
+        <div className="w-full lg:w-1/2 min-h-[220px] p-6 sm:p-8 lg:p-12 flex flex-col items-center justify-center text-center border-b lg:border-b-0 lg:border-r border-border/70 dark:border-white/[0.08] relative overflow-hidden shrink-0">
           <div
-            className="absolute inset-0 bg-cover bg-center scale-105 pointer-events-none transition-all duration-300 brightness-100 dark:brightness-[0.55] contrast-[1.05]"
+            className="absolute inset-0 bg-cover bg-center scale-105 pointer-events-none"
             style={{ backgroundImage: "url(/images/bg-yellow.jpg)" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-white/75 via-white/60 to-white/80 dark:hidden backdrop-blur-[1px] pointer-events-none" />
-          <div className="absolute inset-0 hidden dark:block bg-gradient-to-b from-[#0f1117]/80 via-[#0f1117]/65 to-[#0f1117]/85 backdrop-blur-[1px] pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70 pointer-events-none" />
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-80 h-32 bg-brand-500/20 blur-[60px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 flex flex-col items-center justify-center max-w-[280px]">
             <Link
               href="/"
               className="inline-block transition-transform duration-200 hover:scale-105 mb-5"
             >
-              <Logo className="h-24 w-24 sm:h-28 sm:w-28 drop-shadow-md" size={224} priority />
+              <Logo className="h-24 w-24 sm:h-28 sm:w-28 drop-shadow-md ring-2 ring-brand-500/50" size={224} priority />
             </Link>
 
             {/* Subtle Minimalist Line */}
             <div className="w-10 h-0.5 bg-accent/80 rounded-full mb-3 shadow-[0_0_8px_rgba(252,197,12,0.45)]" />
 
             {/* Tagline */}
-            <p className="text-xs sm:text-[13px] font-semibold text-foreground/90 leading-snug">
+            <p className="text-xs sm:text-[13px] font-semibold text-white leading-snug">
               Certified Smartphone Repair &amp; Premium Accessories Lab
             </p>
-            <p className="text-[11px] text-muted-foreground mt-1.5 font-medium tracking-wide">
+            <p className="text-[11px] text-white/75 mt-1.5 font-medium tracking-wide">
               Precision Diagnostics • Genuine Spares
             </p>
           </div>
         </div>
 
         {/* ── RIGHT COLUMN (50%): Clean Form Experience Without Toggle Switcher ── */}
-        <div className="w-full lg:w-1/2 min-h-[400px] lg:h-full p-6 sm:p-9 lg:p-12 flex flex-col justify-between relative overflow-y-auto">
+        <div className="w-full lg:w-1/2 min-h-[400px] p-6 sm:p-9 lg:p-12 flex flex-col justify-between relative">
           {/* TOP SECTION: Clean Header (No segmented toggle buttons) */}
           <div>
             <h1 className="text-2xl sm:text-[26px] font-extrabold tracking-tight text-foreground">
